@@ -87,3 +87,15 @@ button{ -webkit-tap-highlight-color:transparent }
  .tool-page .compressor-panel{padding:17px}
  .tool-page h1{letter-spacing:-1.2px}
 }
+
+
+/* Site-wide polish */
+.header-cta{transition:all .18s ease}
+.header-cta:hover{border-color:#b9c7f3;background:#f6f8ff;color:#3154c9}
+.coming-grid article{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.coming-grid article:hover{transform:translateY(-3px);border-color:#d4ddf3;box-shadow:0 12px 26px rgba(32,49,82,.06)}
+.text-link{display:inline-flex;align-items:center;gap:6px;color:#3f63df;font-size:11px;font-weight:800;transition:gap .18s ease,color .18s ease}
+.text-link:hover{gap:10px;color:#2e4fbd}
+.tool-count{white-space:nowrap}
+.tool-page .converter-message,.tool-page .json-status,.tool-page .case-status,.tool-page .text-status{line-height:1.5}
+@media(hover:none){.coming-grid article:hover{transform:none;box-shadow:none}}
