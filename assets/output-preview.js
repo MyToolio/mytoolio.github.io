@@ -2,7 +2,7 @@
 const style=document.createElement('style');
 style.textContent='.toolio-output-preview{margin:16px 0 8px;padding:16px;border:1px solid #dce4ef;border-radius:14px;background:#f8faff}.toolio-output-preview h3{margin:0 0 10px;font-size:16px}.toolio-output-preview iframe{display:block;width:100%;height:min(68vh,720px);min-height:420px;border:1px solid #dce4ef;border-radius:9px;background:#fff}.toolio-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.toolio-preview-grid figure{margin:0;padding:8px;border:1px solid #e1e7f0;border-radius:9px;background:#fff}.toolio-preview-grid img{display:block;width:100%;height:150px;object-fit:contain}.toolio-preview-grid figcaption{font-size:12px;overflow-wrap:anywhere;margin-top:6px;color:#536176}.toolio-preview-note{font-size:13px;color:#536176;margin:8px 0 0}';
 document.head.append(style);
-const seen=new WeakMap();
+const seen=new WeakMap(), observed=new WeakSet();
 async function render(anchor){
  if(!anchor||!anchor.isConnected)return;
  const href=anchor.href||'';
@@ -34,6 +34,6 @@ async function render(anchor){
  }
  panel.insertAdjacentHTML('beforeend','<p class="toolio-preview-note">Your output is ready. Check the file name and settings before downloading.</p>');
 }
-function scan(){document.querySelectorAll('a[download]').forEach(a=>{render(a);const observer=new MutationObserver(()=>render(a));observer.observe(a,{attributes:true,attributeFilter:['href','style','download']});});}
+function scan(){document.querySelectorAll('a[download]').forEach(a=>{render(a);if(!observed.has(a)){const observer=new MutationObserver(()=>render(a));observer.observe(a,{attributes:true,attributeFilter:['href','style','download']});observed.add(a)}})}
 const rootObserver=new MutationObserver(scan);rootObserver.observe(document.documentElement,{childList:true,subtree:true});scan();
 })();
