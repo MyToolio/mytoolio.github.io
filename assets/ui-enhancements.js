@@ -67,8 +67,8 @@
             const a=document.createElement('a');a.href=url;a.className='menu-live';a.textContent=label;
             const tag=document.createElement('em');tag.textContent='READY';a.appendChild(tag);section.appendChild(a);
           } else {
-            const span=document.createElement('span');span.className='menu-soon';span.textContent=label;
-            const tag=document.createElement('em');tag.textContent='SOON';span.appendChild(tag);section.appendChild(span);
+            const a=document.createElement('a');a.href=url;a.className='menu-soon';a.textContent=label;
+            const tag=document.createElement('em');tag.textContent='SOON';a.appendChild(tag);section.appendChild(a);
           }
         });
         panel.appendChild(section);
