@@ -40,7 +40,48 @@
     select.dataset.choiceEnhanced = 'true';
     sync();
   };
-  const init = () => document.querySelectorAll('select').forEach(enhanceSelect);
+
+  const buildToolMenu = () => {
+    document.querySelectorAll('.site-header').forEach(header => {
+      if (header.querySelector('.tool-menu')) return;
+      const nav = header.querySelector('nav');
+      if (!nav) return;
+      const details = document.createElement('details');
+      details.className = 'tool-menu';
+      const summary = document.createElement('summary');
+      summary.textContent = 'All tools';
+      details.appendChild(summary);
+      const panel = document.createElement('div');
+      panel.className = 'tool-mega';
+      const groups = [
+        ['File converters', [['3D Model','advanced-tools.html#3d-model'],['Image','converter.html','live'],['Vector','advanced-tools.html#vector'],['CAD','advanced-tools.html#cad'],['Document','pdf-to-images.html','live'],['eBook','advanced-tools.html#ebook'],['Archive','advanced-tools.html#archive']]],
+        ['Everyday tools', [['Image compressor','compressor.html','live'],['Image resizer','resizer.html','live'],['Image merger','image-merger.html','live'],['PDF merger','pdf-merger.html','live'],['PDF splitter','pdf-splitter.html','live'],['PDF compressor','pdf-compressor.html','live'],['PDF ↔ Images','pdf-to-images.html','live']]],
+        ['3D model tools', [['Merge 3D models','advanced-tools.html#merge-3d'],['3D model compressor','advanced-tools.html#compress-3d'],['3D resource extractor','advanced-tools.html#extract-3d'],['3D voxelizer','advanced-tools.html#voxelizer'],['3D model designer','advanced-tools.html#designer'],['Image to AutoCAD','advanced-tools.html#image-autocad'],['Mesh repair','advanced-tools.html#mesh-repair']]],
+        ['Special tools', [['Create 3D height map','advanced-tools.html#height-map'],['Create spare part','advanced-tools.html#spare-part'],['Create keychain','advanced-tools.html#keychain'],['Create lithophane','advanced-tools.html#lithophane'],['GIF image extractor','advanced-tools.html#gif-extractor'],['Text to STL','advanced-tools.html#text-stl'],['QR code generator','qr-generator.html','live']]]
+      ];
+      groups.forEach(([heading, items]) => {
+        const section=document.createElement('section');
+        const h=document.createElement('h3'); h.textContent=heading; section.appendChild(h);
+        items.forEach(([label,url,status])=>{
+          if(status==='live'){
+            const a=document.createElement('a');a.href=url;a.className='menu-live';a.textContent=label;
+            const tag=document.createElement('em');tag.textContent='READY';a.appendChild(tag);section.appendChild(a);
+          } else {
+            const span=document.createElement('span');span.className='menu-soon';span.textContent=label;
+            const tag=document.createElement('em');tag.textContent='SOON';span.appendChild(tag);section.appendChild(span);
+          }
+        });
+        panel.appendChild(section);
+      });
+      const cta=document.createElement('div');cta.className='tool-menu-cta';
+      const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore the full toolbox →';cta.appendChild(all);panel.appendChild(cta);
+      details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
+      document.addEventListener('click',event=>{if(!details.contains(event.target))details.open=false;});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape')details.open=false;});
+    });
+  };
+
+  const init = () => { document.querySelectorAll('select').forEach(enhanceSelect); buildToolMenu(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();
