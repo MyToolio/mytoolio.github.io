@@ -16,3 +16,23 @@
 .merge-choice button.active{background:#edf1ff;border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .merge-choice button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:600px){.merge-choice{gap:5px}.merge-choice button{padding:10px 7px;font-size:9px}}
+
+/* Refined Image Merger controls and live preview */
+.merge-controls{background:linear-gradient(145deg,#f7f9ff,#f1f4fb);border:1px solid #e2e8f5;border-radius:16px;box-shadow:0 8px 24px rgba(35,54,92,.045)}
+.merge-controls .resize-field{min-width:0}
+.merge-controls .resize-field>label{display:block;font-size:10px;font-weight:800;letter-spacing:.35px;color:#596780;margin-bottom:7px}
+.merge-choice{display:flex;flex-wrap:wrap;gap:7px;margin-top:0;padding:4px;background:#e9edf6;border:1px solid #e0e6f1;border-radius:11px}
+.merge-choice button{flex:1 1 0;min-width:0;min-height:38px;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#68758b!important;padding:9px 10px!important;font:700 10px 'DM Sans'!important;box-shadow:none!important;transition:all .16s ease}
+.merge-choice button:hover{background:#fff!important;color:#34456a!important;border-color:#dbe3f2!important}
+.merge-choice button.active{background:#fff!important;border-color:#c8d4ff!important;color:#3157d5!important;box-shadow:0 2px 7px rgba(44,75,160,.12),inset 0 0 0 1px rgba(63,96,210,.12)!important}
+.merge-choice button:focus-visible{outline:3px solid rgba(65,100,220,.25)!important;outline-offset:2px}
+.merge-choice button:active{transform:translateY(1px)}
+.merge-choice button:disabled{opacity:.4;cursor:not-allowed}
+.merge-preview-wrap{padding:18px;background:#fff;border:1px solid #e5eaf2;border-radius:15px;box-shadow:0 8px 25px rgba(25,42,75,.05)}
+.merge-preview-wrap .merger-toolbar{margin:0 0 13px}
+.merge-preview-wrap .merger-toolbar strong{font-size:13px;color:#273650}
+.merge-preview-wrap .merger-toolbar small{font-size:10px;color:#8290a6}
+.preview-placeholder{padding:36px 15px;text-align:center;color:#8190a7;font-size:12px;border:1px dashed #d8e0ed;border-radius:10px;background:#f8faff}
+.merge-preview{min-height:120px;background:#f5f7fb;border-radius:11px}
+.merge-preview canvas{vertical-align:middle}
+@media(max-width:600px){.merge-controls{padding:14px;gap:13px}.merge-choice{gap:5px}.merge-choice button{min-height:40px;padding:9px 6px!important;font-size:9px!important}.merge-preview-wrap{padding:12px}}
