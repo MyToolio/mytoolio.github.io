@@ -36,3 +36,19 @@
 .merge-preview{min-height:120px;background:#f5f7fb;border-radius:11px}
 .merge-preview canvas{vertical-align:middle}
 @media(max-width:600px){.merge-controls{padding:14px;gap:13px}.merge-choice{gap:5px}.merge-choice button{min-height:40px;padding:9px 6px!important;font-size:9px!important}.merge-preview-wrap{padding:12px}}
+
+
+/* QR Code Generator */
+.qr-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.qr-options label{display:flex;flex-direction:column;gap:8px;color:#64748b;font-size:11px;font-weight:800;letter-spacing:.07em}
+.qr-options select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #dce3ee;border-radius:10px;background:#fff;color:#18243a;font:600 14px 'DM Sans',sans-serif}
+.qr-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qr-actions [disabled]{opacity:.6;cursor:wait}
+.qr-actions #qrStatus{font-size:13px;color:#64748b}
+.qr-result{margin-top:26px;padding:24px;border:1px solid #e3e9f2;border-radius:16px;background:#f8faff;text-align:center}
+.qr-preview{display:flex;justify-content:center;align-items:center;min-height:180px;margin:0 auto 18px}
+.qr-preview img{display:block;max-width:min(100%,360px);height:auto;image-rendering:pixelated;background:#fff;padding:10px;border-radius:8px;box-shadow:0 5px 24px rgba(23,42,77,.08)}
+.qr-downloads{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.qr-downloads .secondary{background:#fff;color:#24334d;border:1px solid #dce3ee}
+.qr-result>small{display:block;margin-top:13px;color:#718096}
+@media(max-width:640px){.qr-options{grid-template-columns:1fr}.qr-actions{align-items:flex-start;flex-direction:column}.qr-result{padding:16px}}
