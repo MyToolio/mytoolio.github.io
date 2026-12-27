@@ -167,8 +167,8 @@
       });
       details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
       const position=()=>{
-        const r=header.getBoundingClientRect(),topPos=Math.max(8,r.bottom+8),isMobile=mobile();
-        Object.assign(panel.style,{position:'fixed',top:topPos+'px',left:isMobile?'10px':'50%',right:isMobile?'10px':'auto',width:isMobile?'auto':'min(960px, calc(100vw - 32px))',maxWidth:'calc(100vw - 20px)',maxHeight:'calc(100dvh - '+(topPos+16)+'px)',overflowY:'auto',transform:isMobile?'none':'translateX(-50%)',zIndex:'2147483000',display:'block'});
+        const r=header.getBoundingClientRect(),isMobile=mobile(),topPos=isMobile?Math.max(8,Math.min(r.bottom+6,84)):Math.max(8,r.bottom+8);
+        Object.assign(panel.style,{position:'fixed',top:topPos+'px',left:isMobile?'8px':'50%',right:isMobile?'8px':'auto',width:isMobile?'auto':'min(960px, calc(100vw - 32px))',maxWidth:isMobile?'none':'calc(100vw - 32px)',maxHeight:'calc(100dvh - '+(topPos+8)+'px)',overflowY:'auto',overscrollBehavior:'contain',WebkitOverflowScrolling:'touch',boxSizing:'border-box',transform:isMobile?'none':'translateX(-50%)',zIndex:'2147483000',display:'block'});
       };
       details.addEventListener('toggle',()=>{if(details.open){position();search.value='';activeGroup='all';chips.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===0));filter('','all');search.focus({preventScroll:true});}else panel.style.removeProperty('display');});
       window.addEventListener('resize',()=>{if(details.open)position();},{passive:true});
