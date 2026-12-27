@@ -123,7 +123,8 @@
         ['Creative tools',[['Create 3D height map','3d-studio.html#height-map'],['Create spare part','part-maker.html'],['Create keychain','part-maker.html'],['Create lithophane','3d-studio.html#lithophane'],['GIF frame extractor','gif-extractor.html'],['Text to STL','3d-studio.html#text']]],
         ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['YouTube thumbnail viewer','youtube-thumbnail-viewer.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['UTM link builder','utm-builder.html']]],
         ['SEO tools',[['Meta tag preview','meta-tag-preview.html'],['Robots.txt generator','robots-txt-generator.html'],['JSON-LD schema generator','schema-markup-generator.html']]],
-        ['YouTube publishing',[['YouTube tag helper','youtube-tag-helper.html'],['SRT to VTT converter','srt-vtt-converter.html']]]
+        ['YouTube publishing',[['YouTube tag helper','youtube-tag-helper.html'],['SRT to VTT converter','srt-vtt-converter.html']]],
+        ['Specialized converters',[['HEIC to JPG','heic-to-jpg-converter.html'],['SVG to PNG / JPG','svg-to-image-converter.html']]]
       ];
       groups.forEach(([heading,items])=>{
         const section=document.createElement('section'),h=document.createElement('h3');h.textContent=heading;section.appendChild(h);

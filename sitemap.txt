@@ -55,3 +55,5 @@ https://mytoolio.github.io/robots-txt-generator.html
 https://mytoolio.github.io/schema-markup-generator.html
 https://mytoolio.github.io/youtube-tag-helper.html
 https://mytoolio.github.io/srt-vtt-converter.html
+https://mytoolio.github.io/svg-to-image-converter.html
+https://mytoolio.github.io/heic-to-jpg-converter.html
