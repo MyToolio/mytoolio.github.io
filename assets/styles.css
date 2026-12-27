@@ -202,7 +202,6 @@ html.touch-device .site-header .tool-mega {
   overflow-x: hidden !important;
   overflow-y: auto !important;
   transform: none !important;
-  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 14px !important;
   padding: 17px !important;
