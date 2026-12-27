@@ -127,3 +127,16 @@ button{ -webkit-tap-highlight-color:transparent }
 .tool-menu-cta{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:13px;display:flex;justify-content:flex-end}.tool-menu-cta a{font-weight:800;color:#3456ce}
 @media(max-width:760px){.site-header{gap:10px}.site-header nav{display:flex;gap:10px;align-items:center}.site-header nav>a:not(.menu-home){display:none}.tool-menu summary{font-size:12px;padding:10px 0}.tool-mega{position:fixed;top:70px;left:12px;right:12px;transform:none;width:auto;max-height:calc(100dvh - 86px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));padding:17px;gap:15px}.header-cta{white-space:nowrap}}
 @media(max-width:390px){.tool-mega{grid-template-columns:1fr 1fr}.site-header{padding:0 12px}.brand{font-size:15px}.brand-mark{width:33px;height:33px}}
+
+
+/* Desktop mega menu alignment: center the panel against the full header,
+   not the narrow dropdown trigger. Mobile keeps its edge-to-edge layout. */
+@media(min-width:761px){
+  .site-header .tool-menu{position:static}
+  .site-header .tool-mega{
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    max-width:calc(100vw - 40px);
+  }
+}
