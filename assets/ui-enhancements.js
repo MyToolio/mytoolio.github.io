@@ -177,7 +177,24 @@
     });
   };
 
-  const init = () => { document.querySelectorAll('select').forEach(enhanceSelect); buildToolMenu(); };
+  const addSkipLink = () => {
+    const main = document.querySelector('main');
+    const header = document.querySelector('.site-header');
+    if (!main || !header || document.querySelector('.skip-link')) return;
+    if (!main.id) main.id = 'main-content';
+    main.tabIndex = -1;
+    const link = document.createElement('a');
+    link.className = 'skip-link';
+    link.href = '#' + main.id;
+    link.textContent = 'Skip to main content';
+    header.parentNode.insertBefore(link, header);
+  };
+
+  const init = () => {
+    addSkipLink();
+    document.querySelectorAll('select').forEach(enhanceSelect);
+    buildToolMenu();
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();
