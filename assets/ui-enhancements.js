@@ -165,7 +165,7 @@
         chips.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
         filter(search.value,activeGroup);
       });
-      nav.insertBefore(details,nav.firstChild);
+      header.insertBefore(details,nav);
       panel.classList.add('tool-menu-panel');
       panel.style.display='none';
       document.body.appendChild(panel);
