@@ -38,7 +38,7 @@ import {mergeGeometries,mergeVertices} from 'https://cdn.jsdelivr.net/npm/three@
    geos.forEach(x=>x.dispose());geos=[];
   }else{
    g=geos[0];geos.slice(1).forEach(x=>x.dispose());geos=[];
-   g=mergeVertices(g,1e-4);
+   const sourceGeometry=g;g=mergeVertices(sourceGeometry,1e-4);sourceGeometry.dispose();
    if(mode==='compress'){
     const modifier=new SimplifyModifier(),vertices=g.attributes.position.count,keep=Math.max(.1,Math.min(.95,+$('reduction').value||.5));
     if(vertices<6)throw Error('This mesh is too small to simplify safely.');
