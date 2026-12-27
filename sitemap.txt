@@ -44,3 +44,9 @@ https://mytoolio.github.io/age-calculator.html
 https://mytoolio.github.io/password-generator.html
 https://mytoolio.github.io/image-cropper.html
 https://mytoolio.github.io/invoice-generator.html
+https://mytoolio.github.io/youtube-thumbnail-maker.html
+https://mytoolio.github.io/youtube-thumbnail-viewer.html
+https://mytoolio.github.io/caption-formatter.html
+https://mytoolio.github.io/hashtag-generator.html
+https://mytoolio.github.io/youtube-description-builder.html
+https://mytoolio.github.io/utm-builder.html
