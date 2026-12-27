@@ -1,7 +1,9 @@
 (() => {
   'use strict';
-  const isTouchDevice = (navigator.maxTouchPoints > 0) || ('ontouchstart' in window);
-  document.documentElement.classList.toggle('touch-device', isTouchDevice);
+  const mobileViewport = () => window.matchMedia('(max-width:760px)').matches;
+  const updateViewportClass = () => document.documentElement.classList.toggle('touch-device', mobileViewport());
+  updateViewportClass();
+  window.addEventListener('resize', updateViewportClass, {passive:true});
   const enhanceSelect = select => {
     if (select.dataset.choiceEnhanced === 'true') return;
     const options = [...select.options];
@@ -44,7 +46,7 @@
   };
 
   const buildToolMenu = () => {
-    const touchMode=()=>navigator.maxTouchPoints>0||('ontouchstart'in window)||window.matchMedia('(max-width:760px)').matches;
+    const touchMode=()=>window.matchMedia('(max-width:760px)').matches;
     const placePanel=(header,panel)=>{
       const mobile=touchMode(), rect=header.getBoundingClientRect(), top=Math.max(8,rect.bottom+8);
       const set=(k,v)=>panel.style.setProperty(k,v,'important');
