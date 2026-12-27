@@ -81,7 +81,7 @@
       });
       const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore all tools →';cta.appendChild(all);panel.appendChild(cta);
       details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
-      details.addEventListener('toggle',()=>{if(details.open)placePanel(header,panel);});
+      details.addEventListener('toggle',()=>{if(details.open)placePanel(header,panel);else panel.style.removeProperty('display');});
       window.addEventListener('resize',()=>{if(details.open)placePanel(header,panel);},{passive:true});
       window.addEventListener('orientationchange',()=>{if(details.open)placePanel(header,panel);},{passive:true});
       document.addEventListener('click',e=>{if(!details.contains(e.target))details.open=false;});
