@@ -411,3 +411,56 @@ main:focus{outline:none}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Desktop All Tools menu: use a clean two-column category layout.
+   The previous five-column parent grid was placing sections in separate
+   narrow tracks and fighting the card layout. */
+@media (min-width: 761px) {
+  .site-header .tool-menu[open] > .tool-mega {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start;
+    gap: 14px 18px !important;
+    width: min(1080px, calc(100vw - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+    padding: 20px !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top,
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories,
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section {
+    display: block;
+    min-width: 0;
+    margin: 2px 0 8px !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-card {
+    min-width: 0;
+    min-height: 58px;
+  }
+  .site-header .tool-menu[open] .tool-menu-copy strong,
+  .site-header .tool-menu[open] .tool-menu-copy small {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-header .tool-menu[open] > .tool-mega {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: calc(100vw - 32px) !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top,
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories,
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta {
+    grid-column: 1 !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
