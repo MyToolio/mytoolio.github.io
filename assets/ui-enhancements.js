@@ -92,52 +92,86 @@
   };
 
   const buildToolMenu = () => {
-    const touchMode=()=>window.matchMedia('(max-width:760px)').matches;
-    const placePanel=(header,panel)=>{
-      const mobile=touchMode(), rect=header.getBoundingClientRect(), top=Math.max(8,rect.bottom+8);
-      const set=(k,v)=>panel.style.setProperty(k,v,'important');
-      set('position','fixed');set('top',top+'px');set('bottom','auto');
-      set('left',mobile?'12px':'50%');set('right',mobile?'12px':'auto');
-      set('width',mobile?'auto':'min(760px, calc(100vw - 40px))');
-      set('max-width',mobile?'none':'calc(100vw - 40px)');
-      set('max-height','calc(100dvh - '+(top+16)+'px)');
-      set('overflow-x','hidden');set('overflow-y','auto');
-      set('transform',mobile?'none':'translateX(-50%)');set('box-sizing','border-box');
-      set('z-index','2147483000');set('display','block');set('padding',mobile?'10px':'14px');
-      panel.querySelectorAll('.tool-menu-group').forEach(d=>{d.style.border='1px solid var(--border-color, rgba(148,163,184,.25))';d.style.borderRadius='12px';d.style.marginBottom='8px';d.style.overflow='hidden';});
-      panel.querySelectorAll('.tool-menu-group > summary').forEach(s=>{s.style.cursor='pointer';s.style.listStyle='none';s.style.padding=mobile?'13px 12px':'14px 16px';s.style.fontWeight='700';s.style.display='flex';s.style.alignItems='center';});
-      panel.querySelectorAll('.tool-menu-links').forEach(g=>{g.style.display='grid';g.style.gridTemplateColumns=mobile?'repeat(2,minmax(0,1fr))':'repeat(3,minmax(0,1fr))';g.style.gap='7px';g.style.padding=mobile?'0 10px 12px':'0 14px 14px';});
-      panel.querySelectorAll('.tool-menu-links a').forEach(l=>{l.style.display='block';l.style.minWidth='0';l.style.padding='8px 9px';l.style.borderRadius='8px';l.style.background='rgba(148,163,184,.09)';l.style.fontSize=mobile?'12px':'13px';l.style.whiteSpace='normal';l.style.overflowWrap='anywhere';l.style.textDecoration='none';});
-      const cta=panel.querySelector('.tool-menu-cta');if(cta){cta.style.padding='8px 4px 2px';cta.style.textAlign='center';}
-    };
+    const mobile=()=>window.matchMedia('(max-width:760px)').matches;
+    const groups=[
+      {name:'Popular tools',items:[
+        ['🗜️','Image compressor','Reduce image file size','compressor.html'],['🔄','Image converter','JPG, PNG and WebP','converter.html'],['📐','Image resizer','Resize images quickly','resizer.html'],['📄','Word ↔ PDF','Convert documents','word-pdf-converter.html'],['🖼️','PDF ↔ Images','Convert pages and pictures','pdf-to-images.html'],['▦','QR code generator','Create QR codes','qr-generator.html'],['🔐','Password generator','Strong random passwords','password-generator.html'],['✍️','Word counter','Count words and characters','word-counter.html']
+      ]},
+      {name:'Images & PDF',items:[
+        ['🧩','Image merger','Combine multiple images','image-merger.html'],['✂️','Image cropper','Crop with preset ratios','image-cropper.html'],['📱','HEIC to JPG','Convert phone photos','heic-to-jpg-converter.html'],['🎨','SVG to PNG / JPG','Export vector images','svg-to-image-converter.html'],['📚','PDF merger','Combine PDF files','pdf-merger.html'],['✂️','PDF splitter','Extract pages from PDF','pdf-splitter.html'],['📉','PDF compressor','Reduce PDF file size','pdf-compressor.html']
+      ]},
+      {name:'Content creators',items:[
+        ['▶️','YouTube thumbnail maker','Design video thumbnails','youtube-thumbnail-maker.html'],['🔎','Thumbnail viewer','Preview YouTube thumbnails','youtube-thumbnail-viewer.html'],['🆚','Thumbnail A/B compare','Compare two designs','thumbnail-ab-compare.html'],['💬','Caption formatter','Format captions and subtitles','caption-formatter.html'],['#️⃣','Hashtag generator','Find relevant hashtags','hashtag-generator.html'],['📝','Description builder','Structure video descriptions','youtube-description-builder.html'],['🏷️','YouTube tag helper','Prepare video tags','youtube-tag-helper.html'],['⏱️','Chapters formatter','Format timestamp chapters','youtube-chapters-formatter.html'],['🎞️','SRT to VTT','Convert subtitle formats','srt-vtt-converter.html'],['🔗','UTM link builder','Build campaign URLs','utm-builder.html']
+      ]},
+      {name:'SEO & website',items:[
+        ['🔍','Meta tag preview','Preview search snippets','meta-tag-preview.html'],['🤖','Robots.txt generator','Create robots rules','robots-txt-generator.html'],['🧱','Schema generator','Generate JSON-LD markup','schema-markup-generator.html']
+      ]},
+      {name:'Text, data & developer',items:[
+        ['Aa','Text case converter','Change text capitalization','text-case.html'],['{ }','JSON formatter','Format and validate JSON','json-formatter.html'],['📊','CSV ↔ JSON','Convert tabular data','csv-json-converter.html'],['🧾','XML ↔ JSON','Convert structured data','xml-json-converter.html'],['🔡','Base64 encoder','Encode and decode text','base64.html'],['🔗','URL encoder','Encode and decode URLs','url-encoder.html'],['🎂','Age calculator','Calculate exact age','age-calculator.html'],['％','Percentage calculator','Solve percentage problems','percentage-calculator.html']
+      ]},
+      {name:'3D, CAD & creative',items:[
+        ['🧊','3D model toolkit','Merge and repair STL','stl-toolkit.html'],['🗂️','3D resource extractor','Extract model textures','3d-resource-extractor.html'],['🧱','3D voxelizer','Convert meshes to voxels','3d-voxelizer.html'],['📦','3D shape designer','Create simple 3D shapes','3d-studio.html'],['🔩','Part maker','Create keychains and parts','part-maker.html'],['📐','Image to AutoCAD','Trace image to DXF','image-to-autocad.html'],['🎞️','GIF frame extractor','Extract animated frames','gif-extractor.html'],['✒️','Vector converter','Convert raster to SVG','vector-converter.html']
+      ]},
+      {name:'Files & utilities',items:[
+        ['🗜️','ZIP archive tool','Create and extract ZIP files','archive-tool.html'],['📖','EPUB to TXT','Extract ebook text','ebook-converter.html'],['🧾','Invoice generator','Create printable invoices','invoice-generator.html']
+      ]}
+    ];
     document.querySelectorAll('.site-header').forEach(header=>{
       if(header.querySelector('.tool-menu'))return;
       const nav=header.querySelector('nav');if(!nav)return;
       const details=document.createElement('details');details.className='tool-menu';
       const summary=document.createElement('summary');summary.textContent='All tools';details.appendChild(summary);
       const panel=document.createElement('div');panel.className='tool-mega';
-      const groups=[
-        ['Popular tools',[['Image compressor','compressor.html'],['Image converter','converter.html'],['Image resizer','resizer.html'],['Word ↔ PDF','word-pdf-converter.html'],['PDF ↔ Images','pdf-to-images.html'],['QR code generator','qr-generator.html'],['Password generator','password-generator.html'],['Word counter','word-counter.html']]],
-        ['Images & PDF',[['Image merger','image-merger.html'],['Image cropper','image-cropper.html'],['HEIC to JPG','heic-to-jpg-converter.html'],['SVG to PNG / JPG','svg-to-image-converter.html'],['PDF merger','pdf-merger.html'],['PDF splitter','pdf-splitter.html'],['PDF compressor','pdf-compressor.html']]],
-        ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['Thumbnail viewer','youtube-thumbnail-viewer.html'],['Thumbnail A/B comparison','thumbnail-ab-compare.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['YouTube tag helper','youtube-tag-helper.html'],['YouTube chapters formatter','youtube-chapters-formatter.html'],['SRT to VTT','srt-vtt-converter.html'],['UTM link builder','utm-builder.html']]],
-        ['SEO & website',[['Meta tag preview','meta-tag-preview.html'],['Robots.txt generator','robots-txt-generator.html'],['JSON-LD schema generator','schema-markup-generator.html']]],
-        ['Text, data & developer',[['Text case converter','text-case.html'],['JSON formatter','json-formatter.html'],['CSV ↔ JSON','csv-json-converter.html'],['XML ↔ JSON','xml-json-converter.html'],['Base64 encoder / decoder','base64.html'],['URL encoder / decoder','url-encoder.html'],['Age calculator','age-calculator.html'],['Percentage calculator','percentage-calculator.html']]],
-        ['3D, CAD & creative',[['3D model tools','stl-toolkit.html'],['3D resource extractor','3d-resource-extractor.html'],['3D voxelizer','3d-voxelizer.html'],['3D shape designer','3d-studio.html'],['Create keychain / spare part','part-maker.html'],['Image to AutoCAD','image-to-autocad.html'],['GIF frame extractor','gif-extractor.html'],['Vector converter','vector-converter.html']]],
-        ['Files & utilities',[['ZIP archive tool','archive-tool.html'],['EPUB to TXT','ebook-converter.html'],['Invoice generator','invoice-generator.html']]]
-      ];
-      groups.forEach(([heading,items])=>{
-        const group=document.createElement('details');group.className='tool-menu-group';
-        const title=document.createElement('summary');title.textContent=heading+' · '+items.length;group.appendChild(title);
-        const links=document.createElement('div');links.className='tool-menu-links';
-        items.forEach(([label,url])=>{const link=document.createElement('a');link.href=url;link.className='menu-live';link.textContent=label;links.appendChild(link);});
-        group.appendChild(links);panel.appendChild(group);
-        group.addEventListener('toggle',()=>{if(group.open)panel.querySelectorAll('.tool-menu-group').forEach(other=>{if(other!==group)other.open=false;});});
+      const top=document.createElement('div');top.className='tool-menu-top';
+      const heading=document.createElement('div');heading.className='tool-menu-heading';heading.innerHTML='<strong>Explore all tools</strong><span>Choose a tool and get things done.</span>';
+      const search=document.createElement('input');search.type='search';search.className='tool-menu-search';search.placeholder='Search tools…';search.setAttribute('aria-label','Search all tools');
+      top.append(heading,search);panel.appendChild(top);
+      const chips=document.createElement('div');chips.className='tool-menu-categories';
+      const allChip=document.createElement('button');allChip.type='button';allChip.className='active';allChip.textContent='All';chips.appendChild(allChip);
+      const sections=[];
+      groups.forEach((group,index)=>{
+        const chip=document.createElement('button');chip.type='button';chip.textContent=group.name;chip.dataset.group=String(index);chips.appendChild(chip);
+        const section=document.createElement('section');section.className='tool-menu-section';section.dataset.group=String(index);
+        const title=document.createElement('h3');title.textContent=group.name;section.appendChild(title);
+        const grid=document.createElement('div');grid.className='tool-menu-cards';
+        group.items.forEach(([icon,name,desc,url])=>{
+          const a=document.createElement('a');a.className='tool-menu-card';a.href=url;
+          const thumb=document.createElement('span');thumb.className='tool-menu-thumb';thumb.textContent=icon;
+          const copy=document.createElement('span');copy.className='tool-menu-copy';
+          const label=document.createElement('strong');label.textContent=name;
+          const detail=document.createElement('small');detail.textContent=desc;
+          copy.append(label,detail);a.append(thumb,copy);grid.appendChild(a);
+        });
+        section.appendChild(grid);sections.push(section);panel.appendChild(section);
       });
-      const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore all tools →';cta.appendChild(all);panel.appendChild(cta);
+      panel.insertBefore(chips,panel.children[1]);
+      const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='View complete tools library →';cta.appendChild(all);panel.appendChild(cta);
+      const filter=(query,group)=>{
+        const q=query.trim().toLowerCase();let visible=0;
+        sections.forEach((section,i)=>{
+          const chosen=group==='all'||group===String(i);let matches=0;
+          section.querySelectorAll('.tool-menu-card').forEach(card=>{
+            const ok=chosen&&(!q||card.textContent.toLowerCase().includes(q));card.hidden=!ok;if(ok)matches++;
+          });
+          section.hidden=matches===0;visible+=matches;
+        });
+        cta.hidden=!!q||group!=='all';
+      };
+      search.addEventListener('input',()=>filter(search.value,activeGroup));
+      let activeGroup='all';
+      chips.addEventListener('click',e=>{
+        const b=e.target.closest('button');if(!b)return;
+        activeGroup=b.dataset.group??'all';
+        chips.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+        filter(search.value,activeGroup);
+      });
       details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
-      details.addEventListener('toggle',()=>{if(details.open)placePanel(header,panel);else panel.style.removeProperty('display');});
-      window.addEventListener('resize',()=>{if(details.open)placePanel(header,panel);},{passive:true});
-      window.addEventListener('orientationchange',()=>{if(details.open)placePanel(header,panel);},{passive:true});
+      const position=()=>{
+        const r=header.getBoundingClientRect(),topPos=Math.max(8,r.bottom+8),isMobile=mobile();
+        Object.assign(panel.style,{position:'fixed',top:topPos+'px',left:isMobile?'10px':'50%',right:isMobile?'10px':'auto',width:isMobile?'auto':'min(960px, calc(100vw - 32px))',maxWidth:'calc(100vw - 20px)',maxHeight:'calc(100dvh - '+(topPos+16)+'px)',overflowY:'auto',transform:isMobile?'none':'translateX(-50%)',zIndex:'2147483000',display:'block'});
+      };
+      details.addEventListener('toggle',()=>{if(details.open){position();search.value='';activeGroup='all';chips.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===0));filter('','all');search.focus({preventScroll:true});}else panel.style.removeProperty('display');});
+      window.addEventListener('resize',()=>{if(details.open)position();},{passive:true});
       document.addEventListener('click',e=>{if(!details.contains(e.target))details.open=false;});
       document.addEventListener('keydown',e=>{if(e.key==='Escape')details.open=false;});
     });
