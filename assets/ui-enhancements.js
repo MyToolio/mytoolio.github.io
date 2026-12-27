@@ -10,6 +10,40 @@
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), {once:true});
     }
+    let installPrompt = null;
+    const addInstallButton = () => {
+      if (document.querySelector('.install-app-button') || !installPrompt) return;
+      const nav = document.querySelector('.site-header nav');
+      if (!nav) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'install-app-button';
+      button.textContent = 'Install Toolio';
+      button.setAttribute('aria-label', 'Install Toolio app');
+      Object.assign(button.style, {border:'0',borderRadius:'999px',padding:'10px 15px',font:'inherit',fontWeight:'700',cursor:'pointer',background:'#2563eb',color:'#fff',marginInlineStart:'8px'});
+      button.addEventListener('click', async () => {
+        if (!installPrompt) return;
+        button.disabled = true;
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+        if (choice?.outcome === 'accepted') button.remove();
+        else button.disabled = false;
+      });
+      nav.appendChild(button);
+    };
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      installPrompt = event;
+      addInstallButton();
+    });
+    window.addEventListener('appinstalled', () => {
+      installPrompt = null;
+      document.querySelector('.install-app-button')?.remove();
+    });
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      document.querySelector('.install-app-button')?.remove();
+    }
   };
   setupInstallSupport();
   const mobileViewport = () => window.matchMedia('(max-width:760px)').matches;
