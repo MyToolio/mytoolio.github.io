@@ -1,5 +1,5 @@
-const CACHE_NAME = "toolio-shell-v14";
-const SHELL = ["./", "./index.html", "./offline.html", "./assets/styles.css?v=20261227-mobilefix2", "./assets/ui-enhancements.js?v=20261227-mobilefix2", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
+const CACHE_NAME = "toolio-shell-v15";
+const SHELL = ["./", "./index.html", "./offline.html", "./assets/styles.css?v=20261227-alltools-reset", "./assets/ui-enhancements.js?v=20261227-mobilefix2", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
