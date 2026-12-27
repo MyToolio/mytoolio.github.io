@@ -38,3 +38,4 @@ https://mytoolio.github.io/image-to-autocad.html
 https://mytoolio.github.io/guides/split-pdf-pages.html
 https://mytoolio.github.io/guides/convert-word-pdf.html
 https://mytoolio.github.io/guides/convert-jpg-png-webp.html
+https://mytoolio.github.io/guides/compress-pdf-file-size.html
