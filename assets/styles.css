@@ -462,3 +462,45 @@ main:focus{outline:none}
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* Hard reset for All Tools: prevent inherited/grid rules from fragmenting sections. */
+.site-header .tool-menu[open] > .tool-mega {
+  display: block !important;
+  grid-template-columns: none !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  column-count: 1 !important;
+}
+.site-header .tool-menu[open] > .tool-mega > * {
+  float: none !important;
+  position: relative !important;
+  inset: auto !important;
+  grid-column: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-top { display: flex !important; }
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+}
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-section {
+  display: block !important;
+  margin: 8px 0 16px !important;
+  columns: 1 !important;
+}
+.site-header .tool-menu[open] .tool-menu-cards {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .site-header .tool-menu[open] .tool-menu-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width:760px) {
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section { display: block !important; }
+  .site-header .tool-menu[open] .tool-menu-cards { grid-template-columns: minmax(0, 1fr) !important; }
+}
