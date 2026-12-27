@@ -116,114 +116,70 @@ button{ -webkit-tap-highlight-color:transparent }
  .tool-open-button{min-height:48px;padding:13px 10px;font-size:11px;border-radius:10px}
 }
 
-/* Toolio mega menu */
-.site-header{position:relative;z-index:50}.tool-menu{position:relative}
-.tool-menu summary{list-style:none;cursor:pointer;color:#667085;font-size:13px;font-weight:700;padding:12px 0;display:flex;align-items:center;gap:7px}
-.tool-menu summary::-webkit-details-marker{display:none}.tool-menu summary:after{content:"⌄";font-size:15px;color:#8793a6;transition:transform .18s}.tool-menu[open] summary:after{transform:rotate(180deg)}
-.tool-mega{position:absolute;top:calc(100% + 15px);left:50%;transform:translateX(-50%);width:min(920px,calc(100vw - 36px));background:#fff;border:1px solid #e7ebf3;border-radius:17px;box-shadow:0 22px 60px rgba(26,42,76,.16);padding:24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
-.tool-mega section{min-width:0}.tool-mega h3{font:800 12px Manrope,sans-serif;color:#25324a;margin:0 0 12px}
-.tool-mega a,.tool-mega .menu-soon{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 8px;margin:2px -8px;border-radius:7px;font-size:11px;color:#58657a;line-height:1.35}
-.tool-mega a:hover{background:#f1f4ff;color:#3456ce}.tool-mega .menu-soon{color:#98a1b0}.tool-mega em{font-style:normal;font-size:8px;font-weight:800;letter-spacing:.4px;color:#a0a8b6;white-space:nowrap}.tool-mega .menu-live em{color:#16865d}
-.tool-menu-cta{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:13px;display:flex;justify-content:flex-end}.tool-menu-cta a{font-weight:800;color:#3456ce}
-@media(max-width:760px){.site-header{gap:10px}.site-header nav{display:flex;gap:10px;align-items:center}.site-header nav>a:not(.menu-home){display:none}.tool-menu summary{font-size:12px;padding:10px 0}.tool-mega{position:fixed;top:70px;left:12px;right:12px;transform:none;width:auto;max-height:calc(100dvh - 86px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));padding:17px;gap:15px}.header-cta{white-space:nowrap}}
-@media(max-width:390px){.tool-mega{grid-template-columns:1fr 1fr}.site-header{padding:0 12px}.brand{font-size:15px}.brand-mark{width:33px;height:33px}}
-
-
-/* Desktop mega menu alignment: center the panel against the full header,
-   not the narrow dropdown trigger. Mobile keeps its edge-to-edge layout. */
-@media(min-width:761px){
-  .site-header .tool-menu{position:static}
-  .site-header .tool-mega{
-    left:50%;
-    right:auto;
-    transform:translateX(-50%);
-    max-width:calc(100vw - 40px);
-  }
+/* All Tools trigger and menu: one source of truth. */
+.site-header{position:relative;z-index:50;gap:20px}
+.site-header>.tool-menu{position:static;flex:0 0 auto;min-width:0}
+.tool-menu>summary{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e4e9f2;border-radius:11px;background:#fff;color:#26334a;font-size:13px;font-weight:700;cursor:pointer;list-style:none;white-space:nowrap}
+.tool-menu>summary::-webkit-details-marker{display:none}
+.tool-menu>summary:after{content:"⌄";font-size:15px;color:#8793a6;transition:transform .18s}
+.tool-menu[open]>summary{background:#f1f4ff;border-color:#cbd7ff;color:#3158c9}
+.tool-menu[open]>summary:after{transform:rotate(180deg)}
+.tool-menu-panel{position:fixed!important;z-index:2147483000!important;top:90px;left:50%;right:auto;width:min(1080px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateX(-50%);padding:20px!important;background:#f8f7ff!important;border:1px solid #eceaf5!important;border-radius:18px!important;box-shadow:0 22px 60px rgba(31,27,75,.18)!important}
+.tool-menu-panel:not(.is-open){display:none!important}
+.tool-menu-panel.is-open{display:block!important}
+.tool-menu-panel>.tool-menu-top{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:0 0 14px;padding:2px 2px 14px;border-bottom:1px solid #e8e6f0}
+.tool-menu-heading{display:flex;flex-direction:column;gap:4px;color:#26334a;min-width:0}
+.tool-menu-heading strong{font-size:17px;font-weight:850}
+.tool-menu-heading span{font-size:11px;color:#778197}
+.tool-menu-search{width:min(320px,48%);min-width:0;box-sizing:border-box;border:1px solid #e0deeb;border-radius:10px;background:#fff;padding:10px 12px;font:inherit;font-size:12px;outline:none}
+.tool-menu-search:focus{border-color:#8d83ec;box-shadow:0 0 0 3px rgba(125,105,230,.12)}
+.tool-menu-panel>.tool-menu-categories{display:flex;flex-wrap:wrap;gap:7px;width:100%;margin:0 0 16px;padding:1px 1px 10px;overflow:visible}
+.tool-menu-categories button{flex:0 0 auto;min-height:34px;border:1px solid #e5e3ee;border-radius:999px;background:#fff;color:#626b80;padding:7px 11px;font:700 10px 'DM Sans',sans-serif;cursor:pointer}
+.tool-menu-categories button.active{background:#6556d9;border-color:#6556d9;color:#fff}
+.tool-menu-panel>.tool-menu-section{display:block;width:100%;min-width:0;margin:4px 0 15px}
+.tool-menu-section h3{font-size:12px;font-weight:850;color:#33364d;margin:0 0 9px}
+.tool-menu-panel .tool-menu-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.tool-menu-panel .tool-menu-card{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;min-height:60px;width:auto;margin:0;padding:10px;border:1px solid #e8e7ef;border-radius:13px;background:#fff;color:#30364c;text-decoration:none;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;transition:transform .16s,border-color .16s,box-shadow .16s}
+.tool-menu-panel .tool-menu-card:hover{transform:translateY(-2px);border-color:#c9c1ff;box-shadow:0 5px 16px rgba(57,49,120,.09)}
+.tool-menu-thumb{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#f0edff;color:#594bc6;font-size:20px;line-height:1}
+.tool-menu-card:nth-child(4n+2) .tool-menu-thumb{background:#eaf5ff}
+.tool-menu-card:nth-child(4n+3) .tool-menu-thumb{background:#eaf8f0}
+.tool-menu-card:nth-child(4n+4) .tool-menu-thumb{background:#fff1e9}
+.tool-menu-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tool-menu-copy strong,.tool-menu-copy small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.tool-menu-copy strong{font-size:11px;font-weight:800;color:#30364c}
+.tool-menu-copy small{font-size:9px;color:#8991a2}
+.tool-menu-panel .tool-menu-section[hidden],.tool-menu-panel .tool-menu-cta[hidden],.tool-menu-panel .tool-menu-card[hidden]{display:none!important}
+.tool-menu-panel>.tool-menu-cta{display:flex;justify-content:flex-end;width:100%;margin-top:8px;padding-top:13px;border-top:1px solid #e6e4ef}
+.tool-menu-cta a{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:9px;background:#6556d9;color:#fff;font-size:11px;font-weight:800}
+@media(max-width:1100px){.tool-menu-panel .tool-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.tool-menu-panel .tool-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .site-header{height:70px;min-height:70px;padding-left:12px;padding-right:12px;gap:8px}
+  .site-header nav{display:none!important}
+  .site-header>.tool-menu{display:flex;align-items:center;margin-left:auto}
+  .site-header>.tool-menu>summary{min-height:40px;padding:9px 11px;font-size:12px}
+  .site-header>.header-cta{display:inline-flex;align-items:center;white-space:nowrap;padding:9px 10px;font-size:11px}
+  .tool-menu-panel{left:8px!important;right:8px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 88px)!important;transform:none!important;padding:12px!important;border-radius:15px!important}
+  .tool-menu-panel>.tool-menu-top{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:10px;padding:2px 0 10px}
+  .tool-menu-search{width:100%;min-height:42px;font-size:14px}
+  .tool-menu-panel>.tool-menu-categories{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:10px;scrollbar-width:thin}
+  .tool-menu-panel .tool-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .tool-menu-panel .tool-menu-card{min-height:58px;padding:8px;gap:7px}
+  .tool-menu-thumb{width:32px;height:32px;flex-basis:32px;font-size:17px}
+  .tool-menu-copy strong{font-size:10.5px}
+  .tool-menu-copy small{font-size:8.5px}
 }
-
-/* FINAL FIX: anchor the All Tools panel to the viewport, not the nav/header.
-   This avoids offset drift caused by the dropdown trigger and centered header. */
-@media (min-width: 761px) {
-  .site-header .tool-menu { position: static !important; }
-  .site-header .tool-mega {
-    position: fixed !important;
-    top: 97px !important;
-    left: 50vw !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: translateX(-50%) !important;
-    width: min(1100px, calc(100vw - 40px)) !important;
-    max-width: calc(100vw - 40px) !important;
-    max-height: calc(100vh - 120px) !important;
-    overflow-y: auto !important;
-    z-index: 9999 !important;
-  }
+@media(max-width:390px){
+  .site-header{padding-left:9px;padding-right:9px;gap:7px}
+  .site-header .brand{gap:6px;font-size:14px}
+  .site-header .brand-mark{width:33px;height:33px}
+  .site-header>.tool-menu>summary{padding:8px;font-size:11px}
+  .site-header>.header-cta{padding:8px;font-size:10px}
+  .tool-menu-panel .tool-menu-cards{grid-template-columns:1fr}
 }
-
-/* Touch-device safeguard: mobile browsers using "Desktop site" can report a
-   wide CSS viewport. Detect touch input as well, so the mega menu never
-   keeps the five-column desktop layout or gets clipped off-screen. */
-@media (hover: none) and (pointer: coarse) {
-  .site-header .tool-menu { position: static !important; }
-  .site-header .tool-mega {
-    position: fixed !important;
-    top: 82px !important;
-    left: 12px !important;
-    right: 12px !important;
-    bottom: auto !important;
-    width: auto !important;
-    max-width: none !important;
-    max-height: calc(100dvh - 98px) !important;
-    overflow: auto !important;
-    transform: none !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-    padding: 17px !important;
-    z-index: 99999 !important;
-  }
-  .site-header .tool-mega section { min-width: 0; }
-  .site-header .tool-mega a,
-  .site-header .tool-mega .menu-soon {
-    align-items: flex-start;
-    overflow-wrap: anywhere;
-    font-size: 12px;
-  }
-}
-
-/* Reliable touch layout: class is set by ui-enhancements.js using
-   maxTouchPoints, including Android browsers in Desktop site mode. */
-html.touch-device .site-header .tool-menu { position: static !important; }
-html.touch-device .site-header .tool-mega {
-  position: fixed !important;
-  inset: 82px 12px auto 12px !important;
-  width: auto !important;
-  max-width: none !important;
-  max-height: calc(100dvh - 98px) !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  transform: none !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important;
-  padding: 17px !important;
-  z-index: 2147483000 !important;
-}
-html.touch-device .site-header .tool-mega section { min-width: 0 !important; }
-html.touch-device .site-header .tool-mega a,
-html.touch-device .site-header .tool-mega .menu-soon {
-  display: flex !important;
-  min-width: 0 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  font-size: 12px !important;
-}
-html.touch-device .site-header .tool-mega em { flex-shrink: 0; }
-
-
-/* All Tools menu: keep the panel hidden while its native details control is closed. */
-.site-header .tool-menu:not([open]) > .tool-mega { display: none !important; }
-.site-header .tool-menu[open] > .tool-mega { display: grid !important; }
-
-
+@media(max-height:560px){.tool-menu-panel{max-height:calc(100dvh - 76px)!important}}
+ 
 /* Helpful, tool-specific search content */
 .seo-content{max-width:900px;margin:34px auto 0;padding:28px 30px;background:#fff;border:1px solid #e3e9f2;border-radius:16px;color:#344258;line-height:1.75}
 .seo-content h2{font:800 clamp(20px,3vw,25px)/1.3 Manrope,sans-serif;color:#1c2a41;letter-spacing:-.45px;margin:0 0 12px}
@@ -237,166 +193,6 @@ html.touch-device .site-header .tool-mega em { flex-shrink: 0; }
 .seo-content summary{cursor:pointer;color:#26364f;font-size:14px;font-weight:750}
 .seo-content details p{margin:8px 0 2px}
 @media(max-width:640px){.seo-content{margin:26px 14px 0;padding:21px 18px;border-radius:13px}.seo-content p,.seo-content ul{font-size:13.5px}}
-
-
-/* Mobile header navigation: show useful destinations beside All Tools. */
-@media (max-width: 760px) {
-  .site-header { gap: 8px !important; padding-left: 12px !important; padding-right: 12px !important; }
-  .site-header .brand { flex: 0 0 auto; gap: 7px; font-size: 15px; }
-  .site-header nav { display:flex !important; flex:0 1 auto; min-width:0; gap:11px !important; align-items:center; white-space:nowrap; }
-  .site-header nav > a { display:none !important; }
-  .site-header nav > a[href*="#tools"],
-  .site-header nav > a[href*="guides.html"] { display:inline-flex !important; font-size:11px; font-weight:700; padding:8px 0; }
-  .site-header .tool-menu { flex:0 0 auto; }
-  .site-header .tool-menu summary { font-size:11px !important; padding:9px 0 !important; }
-  .site-header .header-cta { display:none !important; }
-}
-@media (max-width: 360px) {
-  .site-header { padding-left:10px !important; padding-right:10px !important; }
-  .site-header nav { gap:8px !important; }
-  .site-header nav > a[href*="#tools"],
-  .site-header nav > a[href*="guides.html"] { font-size:10px; }
-}
-
-
-/* Mobile navigation specificity fix: override the older :not(.menu-home) rule. */
-@media (max-width: 760px) {
-  .site-header nav > a:not(.menu-home)[href*="#tools"],
-  .site-header nav > a:not(.menu-home)[href*="guides.html"] {
-    display: inline-flex !important;
-    align-items: center;
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-  .site-header nav {
-    flex: 1 1 auto;
-    justify-content: flex-end;
-    min-width: 0;
-  }
-  .site-header nav > .tool-menu {
-    flex: 0 0 auto;
-  }
-}
-@media (max-width: 360px) {
-  .site-header nav > a:not(.menu-home)[href*="#tools"],
-  .site-header nav > a:not(.menu-home)[href*="guides.html"] {
-    font-size: 10px !important;
-  }
-}
-
-/* Refined Toolio All Tools accordion */
-.tool-menu>summary{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e4e9f2;border-radius:11px;background:#fff;color:#26334a;font-weight:700;cursor:pointer;list-style:none;transition:.18s}
-.tool-menu>summary::-webkit-details-marker,.tool-menu-group>summary::-webkit-details-marker{display:none}
-.tool-menu[open]>summary{background:#f1f4ff;border-color:#cbd7ff;color:#3158c9}
-.tool-mega{background:#fff;border:1px solid #e4e9f2;border-radius:18px;box-shadow:0 22px 65px rgba(27,42,75,.18);padding:16px!important}
-.tool-menu-group{border:1px solid #e8edf4!important;border-radius:13px!important;background:#fff;overflow:hidden;margin-bottom:8px!important;transition:border-color .18s,box-shadow .18s}
-.tool-menu-group[open]{border-color:#cbd7ff!important;box-shadow:0 5px 18px rgba(53,84,170,.08)}
-.tool-menu-group>summary{position:relative;display:flex;align-items:center;min-height:54px;padding:12px 14px!important;cursor:pointer;list-style:none;color:#29364d;font-size:12px;font-weight:750;background:linear-gradient(110deg,#fbfcff,#fff)}
-.tool-menu-group>summary:after{content:'＋';margin-left:auto;color:#8b96a8;font-size:15px;font-weight:500}
-.tool-menu-group[open]>summary{background:#f5f7ff;color:#3158c9}
-.tool-menu-group[open]>summary:after{content:'−';color:#4265e8}
-.tool-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 12px 13px!important}
-.tool-menu-links a{display:block;padding:9px 10px;border:1px solid #edf0f5;border-radius:9px;background:#fafbfe;color:#58667b;font-size:11px;line-height:1.35;text-decoration:none;transition:.16s}
-.tool-menu-links a:hover{border-color:#d5defb;background:#eff3ff;color:#3158c9;transform:translateY(-1px)}
-.tool-menu-cta{padding:12px 4px 3px!important;text-align:center;border-top:1px solid #edf0f5;margin-top:5px}
-.tool-menu-cta a{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:9px;background:#4265e8;color:#fff;font-size:11px;font-weight:800;box-shadow:0 6px 16px rgba(66,101,232,.2)}
-@media(min-width:761px){.tool-mega{width:min(820px,calc(100vw - 40px))!important;padding:18px!important}.tool-menu-group>summary{min-height:58px}.tool-menu-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.tool-mega{padding:11px!important;border-radius:15px}.tool-menu-group>summary{min-height:50px;padding:11px 12px!important;font-size:11px}.tool-menu-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:1px 9px 10px!important}.tool-menu-links a{font-size:10px;padding:9px 8px}.tool-menu-cta a{width:100%;box-sizing:border-box}}
-/* iLovePDF-inspired visual tool cards */
-.tool-mega{display:block!important;background:#f8f7ff!important;border:1px solid #eceaf5!important;border-radius:20px!important;padding:18px!important;box-shadow:0 22px 60px rgba(31,27,75,.18)!important}
-.tool-menu-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:2px 2px 14px;border-bottom:1px solid #e8e6f0}
-.tool-menu-heading{display:flex;flex-direction:column;gap:4px;color:#26334a}.tool-menu-heading strong{font-size:17px;font-weight:850}.tool-menu-heading span{font-size:11px;color:#778197}
-.tool-menu-search{width:min(270px,45%);box-sizing:border-box;border:1px solid #e0deeb;border-radius:10px;background:#fff;padding:10px 12px;font:inherit;font-size:12px;outline:none}
-.tool-menu-search:focus{border-color:#8d83ec;box-shadow:0 0 0 3px rgba(125,105,230,.12)}
-.tool-menu-categories{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 12px;scrollbar-width:thin}
-.tool-menu-categories button{flex:0 0 auto;border:1px solid #e5e3ee;border-radius:999px;background:#fff;color:#626b80;padding:7px 11px;font:700 10px inherit;cursor:pointer}
-.tool-menu-categories button.active{background:#6556d9;border-color:#6556d9;color:#fff}
-.tool-menu-section{margin:4px 0 15px}.tool-menu-section h3{font-size:12px;font-weight:850;color:#33364d;margin:0 0 9px}
-.tool-menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tool-menu-card{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0;padding:10px!important;margin:0!important;border:1px solid #e8e7ef!important;border-radius:13px!important;background:#fff!important;color:#30364c!important;text-decoration:none!important;transition:transform .16s,border-color .16s,box-shadow .16s!important}
-.tool-menu-card:hover{transform:translateY(-2px);border-color:#c9c1ff!important;box-shadow:0 5px 16px rgba(57,49,120,.09);background:#fff!important}
-.tool-menu-thumb{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#f0edff;color:#594bc6;font-size:20px;line-height:1}
-.tool-menu-card:nth-child(4n+2) .tool-menu-thumb{background:#eaf5ff}.tool-menu-card:nth-child(4n+3) .tool-menu-thumb{background:#eaf8f0}.tool-menu-card:nth-child(4n+4) .tool-menu-thumb{background:#fff1e9}
-.tool-menu-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.tool-menu-copy strong{font-size:11px;line-height:1.25;font-weight:800;color:#30364c}.tool-menu-copy small{font-size:9px;line-height:1.25;color:#8991a2}
-.tool-menu-card[hidden],.tool-menu-section[hidden],.tool-menu-cta[hidden]{display:none!important}
-.tool-menu-cta{border-top:1px solid #e6e4ef!important;padding-top:13px!important;margin-top:4px;text-align:center}
-.tool-menu-cta a{display:inline-flex!important;padding:9px 15px!important;border-radius:10px!important;background:#6556d9!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
-@media(max-width:760px){.tool-mega{padding:12px!important;border-radius:16px!important}.tool-menu-top{align-items:stretch;flex-direction:column;gap:9px}.tool-menu-heading strong{font-size:15px}.tool-menu-search{width:100%;padding:11px}.tool-menu-categories{margin-right:-2px}.tool-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tool-menu-card{gap:7px!important;padding:8px!important;border-radius:11px!important}.tool-menu-thumb{width:32px;height:32px;flex-basis:32px;font-size:17px;border-radius:9px}.tool-menu-copy strong{font-size:10px}.tool-menu-copy small{font-size:8px}}
-
-
-/* Mobile All Tools menu: stable full-width panel and readable touch cards. */
-@media (max-width:760px) {
-  .site-header { min-height:68px; height:auto; }
-  .site-header nav > a[href*="#tools"],
-  .site-header nav > a[href*="guides.html"] { display:none !important; }
-  .site-header nav { margin-left:auto; flex:0 0 auto !important; }
-  .tool-menu { position:static !important; }
-  .tool-menu > summary { min-height:40px; padding:9px 12px !important; border:1px solid #e1e5ef; border-radius:10px; background:#fff; }
-  .tool-mega {
-    box-sizing:border-box !important;
-    width:auto !important;
-    max-width:none !important;
-    padding:12px !important;
-    border-radius:15px !important;
-    overscroll-behavior:contain;
-    -webkit-overflow-scrolling:touch;
-    touch-action:pan-y;
-  }
-  .tool-menu-top { gap:8px !important; padding-bottom:10px !important; margin-bottom:10px !important; }
-  .tool-menu-heading strong { font-size:15px !important; }
-  .tool-menu-heading span { font-size:10px !important; }
-  .tool-menu-search { min-height:42px; font-size:14px !important; }
-  .tool-menu-categories { gap:6px !important; padding-bottom:10px !important; }
-  .tool-menu-categories button { font-family:inherit !important; font-size:11px !important; min-height:34px; padding:7px 11px !important; }
-  .tool-menu-section { margin:3px 0 13px !important; }
-  .tool-menu-section h3 { font-size:12px !important; margin-bottom:8px !important; }
-  .tool-menu-cards { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
-  .tool-menu-card {
-    min-height:62px !important;
-    min-width:0 !important;
-    padding:8px !important;
-    gap:7px !important;
-    align-items:center !important;
-    overflow:hidden;
-  }
-  .tool-menu-thumb { width:32px !important; height:32px !important; flex:0 0 32px !important; font-size:17px !important; }
-  .tool-menu-copy { min-width:0 !important; overflow:hidden; }
-  .tool-menu-copy strong { font-size:10.5px !important; line-height:1.25 !important; overflow-wrap:anywhere; }
-  .tool-menu-copy small { font-size:8.5px !important; line-height:1.25 !important; overflow-wrap:anywhere; }
-  .tool-menu-cta a { min-height:40px; }
-}
-@media (max-width:360px) {
-  .tool-menu-cards { grid-template-columns:1fr !important; }
-  .tool-menu-card { min-height:58px !important; }
-}
-
-
-/* Final mobile readability fix: single-column cards prevent clipped titles. */
-@media (max-width:760px) {
-  .tool-menu-cards { grid-template-columns:minmax(0,1fr) !important; gap:8px !important; }
-  .tool-menu-card {
-    display:flex !important;
-    width:100% !important;
-    min-height:54px !important;
-    box-sizing:border-box !important;
-    padding:10px 12px !important;
-    overflow:visible !important;
-    white-space:normal !important;
-  }
-  .tool-menu-thumb { flex:0 0 36px !important; width:36px !important; height:36px !important; }
-  .tool-menu-copy { flex:1 1 auto !important; min-width:0 !important; overflow:visible !important; }
-  .tool-menu-copy strong {
-    display:block !important;
-    font-size:13px !important;
-    line-height:1.35 !important;
-    white-space:normal !important;
-    overflow:visible !important;
-    overflow-wrap:normal !important;
-    word-break:normal !important;
-    hyphens:none !important;
-  }
-  .tool-menu-copy small { display:none !important; }
-}
 
 
 /* Accessibility: keyboard skip navigation and reduced-motion preference. */
@@ -413,362 +209,3 @@ main:focus{outline:none}
 }
 
 
-/* Desktop All Tools menu: stable full-width panel with sections stacked vertically.
-   Keep the panel out of CSS grid: only each section's cards use a grid. */
-@media (min-width: 761px) {
-  .site-header .tool-menu[open] > .tool-mega {
-    display: block !important;
-    position: fixed !important;
-    width: min(1080px, calc(100vw - 40px)) !important;
-    max-width: calc(100vw - 40px) !important;
-    box-sizing: border-box !important;
-    padding: 20px !important;
-    overflow-x: hidden !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top,
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories,
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section,
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 16px !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-cards {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 9px !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-card {
-    min-width: 0 !important;
-    width: auto !important;
-    min-height: 60px !important;
-    box-sizing: border-box !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-copy strong,
-  .site-header .tool-menu[open] .tool-menu-copy small {
-    overflow-wrap: anywhere !important;
-    white-space: normal !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .site-header .tool-menu[open] .tool-menu-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-}
-
-
-/* Hard reset for All Tools: prevent inherited/grid rules from fragmenting sections. */
-.site-header .tool-menu[open] > .tool-mega {
-  display: block !important;
-  grid-template-columns: none !important;
-  grid-auto-flow: row !important;
-  align-items: stretch !important;
-  justify-items: stretch !important;
-  column-count: 1 !important;
-}
-.site-header .tool-menu[open] > .tool-mega > * {
-  float: none !important;
-  position: relative !important;
-  inset: auto !important;
-  grid-column: auto !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-top { display: flex !important; }
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-}
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-section {
-  display: block !important;
-  margin: 8px 0 16px !important;
-  columns: 1 !important;
-}
-.site-header .tool-menu[open] .tool-menu-cards {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-@media (min-width:761px) and (max-width:1100px) {
-  .site-header .tool-menu[open] .tool-menu-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-}
-@media (max-width:760px) {
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section { display: block !important; }
-  .site-header .tool-menu[open] .tool-menu-cards { grid-template-columns: minmax(0, 1fr) !important; }
-}
-
-/* Respect the hidden state used by the All Tools search and category filters. */
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-section[hidden],
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-cta[hidden] { display: none !important; }
-
-
-/* Zoom-safe All Tools panel: keep every category reachable at every viewport size. */
-.site-header .tool-menu[open] > .tool-mega {
-  position: fixed !important;
-  left: 12px !important;
-  right: 12px !important;
-  width: auto !important;
-  max-width: none !important;
-  max-height: calc(100vh - 104px) !important;
-  max-height: calc(100dvh - 104px) !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch;
-  box-sizing: border-box !important;
-  z-index: 2147483000 !important;
-}
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 5 !important;
-  background: #f8f7ff !important;
-  padding-top: 5px !important;
-}
-.site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
-  position: sticky !important;
-  top: 62px !important;
-  z-index: 4 !important;
-  background: #f8f7ff !important;
-  padding-top: 7px !important;
-  padding-bottom: 10px !important;
-}
-.site-header .tool-menu[open] .tool-menu-cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)) !important;
-}
-.site-header .tool-menu[open] .tool-menu-card {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
-}
-@media (max-width: 760px) {
-  .site-header .tool-menu[open] > .tool-mega {
-    left: 8px !important;
-    right: 8px !important;
-    max-height: calc(100vh - 96px) !important;
-    max-height: calc(100dvh - 96px) !important;
-    padding: 10px !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
-    top: 0 !important;
-    gap: 7px !important;
-    padding: 4px 0 9px !important;
-    margin-bottom: 5px !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
-    top: 88px !important;
-    margin: 0 -2px !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-cards {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 7px !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-card {
-    min-height: 50px !important;
-    padding: 9px 10px !important;
-  }
-  .site-header .tool-menu[open] .tool-menu-copy strong {
-    font-size: 13px !important;
-    line-height: 1.35 !important;
-    overflow-wrap: anywhere !important;
-  }
-}
-@media (max-height: 560px) {
-  .site-header .tool-menu[open] > .tool-mega {
-    max-height: calc(100vh - 82px) !important;
-    max-height: calc(100dvh - 82px) !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
-    position: static !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
-    position: static !important;
-  }
-}
-
-
-/* All Tools is mounted under body (not inside the header) to avoid clipping
-   caused by transformed/overflow ancestors at browser zoom levels. */
-.tool-menu-panel {
-  position: fixed !important;
-  z-index: 2147483000 !important;
-  top: 80px;
-  left: 50%;
-  right: auto;
-  width: min(1080px, calc(100vw - 32px)) !important;
-  max-width: calc(100vw - 32px) !important;
-  max-height: calc(100vh - 96px) !important;
-  max-height: calc(100dvh - 96px) !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch;
-  box-sizing: border-box !important;
-  transform: translateX(-50%);
-}
-.tool-menu-panel .tool-menu-cards {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)) !important;
-}
-.tool-menu-panel .tool-menu-card {
-  min-width: 0 !important;
-  width: auto !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-}
-.tool-menu-panel .tool-menu-section[hidden],
-.tool-menu-panel .tool-menu-cta[hidden],
-.tool-menu-panel .tool-menu-card[hidden] {
-  display: none !important;
-}
-@media (max-width: 760px) {
-  .tool-menu-panel {
-    left: 8px !important;
-    right: 8px !important;
-    width: auto !important;
-    max-width: none !important;
-    max-height: calc(100vh - 88px) !important;
-    max-height: calc(100dvh - 88px) !important;
-    padding: 10px !important;
-    border-radius: 15px !important;
-    transform: none !important;
-  }
-  .tool-menu-panel .tool-menu-top {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-  }
-  .tool-menu-panel .tool-menu-search { width: 100% !important; }
-  .tool-menu-panel .tool-menu-cards {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 7px !important;
-  }
-  .tool-menu-panel .tool-menu-card {
-    min-height: 52px !important;
-    padding: 9px 10px !important;
-    overflow: visible !important;
-  }
-  .tool-menu-panel .tool-menu-copy { min-width: 0 !important; }
-  .tool-menu-panel .tool-menu-copy strong {
-    display: block !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    font-size: 13px !important;
-    line-height: 1.35 !important;
-  }
-  .tool-menu-panel .tool-menu-copy small { display: none !important; }
-}
-@media (max-height: 560px) {
-  .tool-menu-panel {
-    max-height: calc(100vh - 84px) !important;
-    max-height: calc(100dvh - 84px) !important;
-  }
-}
-
-
-/* Detached All Tools panel: explicit layout reset.
-   The menu is mounted under body, so header-descendant selectors do not apply. */
-.tool-menu-panel {
-  display:block !important; box-sizing:border-box !important;
-  background:#fff !important; border:1px solid #e7ebf3 !important;
-  border-radius:17px !important; box-shadow:0 22px 60px rgba(26,42,76,.16) !important;
-  padding:20px !important; overflow-x:hidden !important; overflow-y:auto !important;
-  overscroll-behavior:contain !important;
-}
-.tool-menu-panel > .tool-menu-top {
-  display:flex !important; align-items:center !important; justify-content:space-between !important;
-  gap:16px !important; width:100% !important; min-width:0 !important; margin:0 0 14px !important;
-}
-.tool-menu-panel .tool-menu-heading {min-width:0 !important}
-.tool-menu-panel .tool-menu-search {
-  display:block !important; flex:0 1 320px !important; width:min(320px,48%) !important;
-  min-width:160px !important; max-width:100% !important;
-}
-.tool-menu-panel > .tool-menu-categories {
-  display:flex !important; flex-wrap:wrap !important; align-items:center !important;
-  gap:7px !important; width:100% !important; margin:0 0 16px !important;
-}
-.tool-menu-panel > .tool-menu-section {
-  display:block !important; position:static !important; width:100% !important;
-  min-width:0 !important; margin:0 0 18px !important; padding:0 !important; columns:1 !important;
-}
-.tool-menu-panel .tool-menu-section h3 {display:block !important; margin:0 0 10px !important}
-.tool-menu-panel .tool-menu-cards {
-  display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:9px !important; width:100% !important;
-}
-.tool-menu-panel .tool-menu-card {
-  display:flex !important; align-items:center !important; justify-content:flex-start !important;
-  gap:9px !important; min-width:0 !important; width:auto !important; min-height:58px !important;
-  margin:0 !important; padding:9px 10px !important; white-space:normal !important;
-  overflow-wrap:anywhere !important; box-sizing:border-box !important;
-}
-.tool-menu-panel .tool-menu-thumb {flex:0 0 28px !important}
-.tool-menu-panel .tool-menu-copy {display:block !important; min-width:0 !important}
-.tool-menu-panel .tool-menu-copy strong,.tool-menu-panel .tool-menu-copy small {
-  display:block !important; white-space:normal !important; overflow-wrap:anywhere !important; line-height:1.35 !important;
-}
-.tool-menu-panel > .tool-menu-cta {
-  display:flex !important; position:static !important; width:100% !important;
-  justify-content:flex-end !important; margin-top:4px !important;
-}
-.tool-menu-panel .tool-menu-section[hidden],.tool-menu-panel .tool-menu-cta[hidden],
-.tool-menu-panel .tool-menu-card[hidden] {display:none !important}
-@media(max-width:1100px){.tool-menu-panel .tool-menu-cards{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
-@media(max-width:900px){.tool-menu-panel .tool-menu-cards{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
-@media(max-width:760px){
- .tool-menu-panel{padding:12px !important;border-radius:14px !important}
- .tool-menu-panel > .tool-menu-top{flex-direction:column !important;align-items:stretch !important;gap:8px !important}
- .tool-menu-panel .tool-menu-search{flex:1 1 auto !important;width:100% !important;min-width:0 !important}
- .tool-menu-panel .tool-menu-cards{grid-template-columns:minmax(0,1fr) !important}
- .tool-menu-panel .tool-menu-copy small{display:none !important}
-}
-@media(max-height:560px){.tool-menu-panel > .tool-menu-top,.tool-menu-panel > .tool-menu-categories{position:static !important}}
-
-
-/* Restore compact two-column mobile All Tools menu in the detached panel. */
-@media (max-width:760px) {
- .tool-menu-panel{left:8px!important;right:8px!important;width:auto!important;max-width:none!important;padding:12px!important;max-height:calc(100dvh - 96px)!important;border-radius:15px!important;transform:none!important}
- .tool-menu-panel>.tool-menu-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin-bottom:10px!important}
- .tool-menu-panel .tool-menu-search{width:100%!important;min-width:0!important;flex:1 1 auto!important;min-height:42px!important;font-size:14px!important}
- .tool-menu-panel>.tool-menu-categories{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0 0 12px!important;padding-bottom:8px!important}
- .tool-menu-panel .tool-menu-categories button{min-height:34px!important;padding:7px 10px!important;font-size:11px!important}
- .tool-menu-panel>.tool-menu-section{margin:3px 0 13px!important}
- .tool-menu-panel .tool-menu-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
- .tool-menu-panel .tool-menu-card{display:flex!important;min-height:62px!important;width:100%!important;padding:8px!important;gap:7px!important;overflow:hidden!important}
- .tool-menu-panel .tool-menu-thumb{width:32px!important;height:32px!important;flex:0 0 32px!important;font-size:17px!important}
- .tool-menu-panel .tool-menu-copy{min-width:0!important;overflow:hidden!important}
- .tool-menu-panel .tool-menu-copy strong{display:block!important;font-size:10.5px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
- .tool-menu-panel .tool-menu-copy small{display:block!important;font-size:8.5px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
-}
-@media (max-width:390px){.tool-menu-panel .tool-menu-cards{grid-template-columns:1fr!important}}
-
-
-/* The All Tools trigger must be a direct header child: mobile hides the nav. */
-.site-header > .tool-menu{display:flex!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important}
-@media(max-width:760px){
-  .site-header nav{display:none!important}
-  .site-header > .tool-menu{display:flex!important;position:static!important;margin-left:auto!important}
-  .site-header > .tool-menu > summary{display:flex!important;align-items:center!important;min-height:40px!important;padding:9px 11px!important;border:1px solid #e1e5ef!important;border-radius:10px!important;background:#fff!important;white-space:nowrap!important;font-size:12px!important}
-  .site-header > .tool-menu > summary:after{margin-left:2px!important}
-  .site-header > .header-cta{white-space:nowrap!important;flex:0 0 auto!important}
-}
-@media(max-width:360px){
-  .site-header{padding-left:9px!important;padding-right:9px!important;gap:7px!important}
-  .site-header .brand{gap:6px!important}
-  .site-header > .tool-menu > summary{padding:8px!important;font-size:11px!important}
-  .site-header > .header-cta{padding:8px!important;font-size:11px!important}
-}
-
-
-/* Keep the detached All Tools panel closed until its trigger is opened. */
-.tool-menu-panel:not(.is-open){display:none!important}
-.tool-menu-panel.is-open{display:block!important}
