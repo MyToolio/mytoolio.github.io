@@ -35,7 +35,7 @@ import {mergeGeometries,mergeVertices} from 'https://cdn.jsdelivr.net/npm/three@
    }
    g=mergeGeometries(geos,false);
    if(!g)throw Error('Could not combine these STL files.');
-   geos=[]; // ownership transferred to merged geometry
+   geos.forEach(x=>x.dispose());geos=[];
   }else{
    g=geos[0];geos.slice(1).forEach(x=>x.dispose());geos=[];
    g=mergeVertices(g,1e-4);
