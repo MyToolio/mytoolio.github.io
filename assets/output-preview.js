@@ -9,7 +9,7 @@ async function render(anchor){
  if(!anchor||!anchor.isConnected)return;
  const href=anchor.href||'';
  let panel=seen.get(anchor);
- if(!href.startsWith('blob:')||anchor.hidden||anchor.style.display==='none'){if(panel){revoke(panel);panel.hidden=true}return}
+ if(!href.startsWith('blob:')||anchor.hidden||anchor.style.display==='none'){if(panel){revoke(panel);panel.hidden=true;panel.dataset.href=''}return}
  if(panel?.dataset.href===href)return;
  if(!panel){panel=document.createElement('section');panel.className='toolio-output-preview';panel.setAttribute('aria-live','polite');anchor.insertAdjacentElement('afterend',panel);seen.set(anchor,panel)}
  revoke(panel);panel.hidden=false;panel.dataset.href=href;panel.replaceChildren();
