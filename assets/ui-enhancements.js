@@ -44,43 +44,48 @@
   };
 
   const buildToolMenu = () => {
-    document.querySelectorAll('.site-header').forEach(header => {
-      if (header.querySelector('.tool-menu')) return;
-      const nav = header.querySelector('nav');
-      if (!nav) return;
-      const details = document.createElement('details');
-      details.className = 'tool-menu';
-      const summary = document.createElement('summary');
-      summary.textContent = 'All tools';
-      details.appendChild(summary);
-      const panel = document.createElement('div');
-      panel.className = 'tool-mega';
-      const groups = [
-        ['File converters', [['3D Model Designer','3d-studio.html#shape','live'],['Image','converter.html','live'],['Image to SVG vector','vector-converter.html','live'],['CAD','advanced-tools.html#cad'],['Document','pdf-to-images.html','live'],['Word ↔ PDF converter','word-pdf-converter.html','live'],['EPUB to TXT','ebook-converter.html','live'],['ZIP archive tool','archive-tool.html','live']]],
-        ['Images & PDF', [['Image compressor','compressor.html','live'],['Image resizer','resizer.html','live'],['Image merger','image-merger.html','live'],['PDF merger','pdf-merger.html','live'],['PDF splitter','pdf-splitter.html','live'],['PDF compressor','pdf-compressor.html','live'],['PDF ↔ Images','pdf-to-images.html','live']]],
-        ['Text & Developer', [['Word counter','word-counter.html','live'],['Text case converter','text-case.html','live'],['JSON formatter','json-formatter.html','live'],['Base64 encoder / decoder','base64.html','live'],['URL encoder / decoder','url-encoder.html','live'],['QR code generator','qr-generator.html','live']]],
-        ['3D model tools', [['Merge 3D models','stl-toolkit.html','live'],['3D model compressor','stl-toolkit.html','live'],['3D resource extractor','advanced-tools.html#extract-3d'],['3D voxelizer','advanced-tools.html#voxelizer'],['3D model designer','advanced-tools.html#designer'],['Image to AutoCAD','advanced-tools.html#image-autocad'],['Mesh cleanup','stl-toolkit.html','live']]],
-        ['Creative 3D tools', [['Create 3D height map','3d-studio.html#height-map','live'],['Create spare part','advanced-tools.html#spare-part'],['Create keychain','advanced-tools.html#keychain'],['Create lithophane','3d-studio.html#lithophane','live'],['GIF image extractor','gif-extractor.html','live'],['Text to STL','3d-studio.html#text','live']]]
+    const touchMode=()=>navigator.maxTouchPoints>0||('ontouchstart'in window)||window.matchMedia('(max-width:760px)').matches;
+    const placePanel=(header,panel)=>{
+      const mobile=touchMode(), rect=header.getBoundingClientRect(), top=Math.max(8,rect.bottom+8);
+      const set=(k,v)=>panel.style.setProperty(k,v,'important');
+      set('position','fixed');set('top',top+'px');set('bottom','auto');
+      set('left',mobile?'12px':'50%');set('right',mobile?'12px':'auto');
+      set('width',mobile?'auto':'min(1100px, calc(100vw - 40px))');
+      set('max-width',mobile?'none':'calc(100vw - 40px)');
+      set('max-height','calc(100dvh - '+(top+16)+'px)');
+      set('overflow-x','hidden');set('overflow-y','auto');
+      set('transform',mobile?'none':'translateX(-50%)');set('box-sizing','border-box');
+      set('z-index','2147483000');set('display','grid');
+      set('grid-template-columns',mobile?'repeat(2,minmax(0,1fr))':'repeat(5,minmax(0,1fr))');
+      set('gap',mobile?'14px':'17px');set('padding',mobile?'16px':'24px');
+      panel.querySelectorAll('section').forEach(s=>s.style.minWidth='0');
+      panel.querySelectorAll('a').forEach(l=>{l.style.minWidth='0';l.style.whiteSpace='normal';l.style.overflowWrap='anywhere';if(mobile)l.style.fontSize='12px';});
+    };
+    document.querySelectorAll('.site-header').forEach(header=>{
+      if(header.querySelector('.tool-menu'))return;
+      const nav=header.querySelector('nav');if(!nav)return;
+      const details=document.createElement('details');details.className='tool-menu';
+      const summary=document.createElement('summary');summary.textContent='All tools';details.appendChild(summary);
+      const panel=document.createElement('div');panel.className='tool-mega';
+      const groups=[
+        ['File converters',[['Image converter','converter.html'],['Image to SVG','vector-converter.html'],['Document converter','pdf-to-images.html'],['Word ↔ PDF','word-pdf-converter.html'],['EPUB to TXT','ebook-converter.html'],['ZIP archive','archive-tool.html']]],
+        ['Images & PDF',[['Image compressor','compressor.html'],['Image resizer','resizer.html'],['Image merger','image-merger.html'],['PDF merger','pdf-merger.html'],['PDF splitter','pdf-splitter.html'],['PDF compressor','pdf-compressor.html'],['PDF ↔ Images','pdf-to-images.html']]],
+        ['Text & Developer',[['Word counter','word-counter.html'],['Text case converter','text-case.html'],['JSON formatter','json-formatter.html'],['Base64 encoder / decoder','base64.html'],['URL encoder / decoder','url-encoder.html'],['QR code generator','qr-generator.html']]],
+        ['3D model tools',[['Merge 3D models','stl-toolkit.html'],['3D model compressor','stl-toolkit.html'],['3D resource extractor','3d-resource-extractor.html'],['3D voxelizer','3d-voxelizer.html'],['3D model designer','3d-studio.html'],['Image to AutoCAD','image-to-autocad.html'],['Mesh cleanup','stl-toolkit.html']]],
+        ['Creative tools',[['Create 3D height map','3d-studio.html#height-map'],['Create spare part','part-maker.html'],['Create keychain','part-maker.html'],['Create lithophane','3d-studio.html#lithophane'],['GIF frame extractor','gif-extractor.html'],['Text to STL','3d-studio.html#text']]]
       ];
-      groups.forEach(([heading, items]) => {
-        const section=document.createElement('section');
-        const h=document.createElement('h3'); h.textContent=heading; section.appendChild(h);
-        items.forEach(([label,url,status])=>{
-          if(status==='live'){
-            const a=document.createElement('a');a.href=url;a.className='menu-live';a.textContent=label;
-            const tag=document.createElement('em');tag.textContent='READY';a.appendChild(tag);section.appendChild(a);
-          } else {
-            const a=document.createElement('a');a.href=url;a.className='menu-soon';a.textContent=label;
-            const tag=document.createElement('em');tag.textContent='SOON';a.appendChild(tag);section.appendChild(a);
-          }
-        });
+      groups.forEach(([heading,items])=>{
+        const section=document.createElement('section'),h=document.createElement('h3');h.textContent=heading;section.appendChild(h);
+        items.forEach(([label,url])=>{const link=document.createElement('a');link.href=url;link.className='menu-live';link.textContent=label;const tag=document.createElement('em');tag.textContent='READY';link.appendChild(tag);section.appendChild(link);});
         panel.appendChild(section);
       });
-      const cta=document.createElement('div');cta.className='tool-menu-cta';
-      const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore the full toolbox →';cta.appendChild(all);panel.appendChild(cta);
+      const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore all tools →';cta.appendChild(all);panel.appendChild(cta);
       details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
-      document.addEventListener('click',event=>{if(!details.contains(event.target))details.open=false;});
-      document.addEventListener('keydown',event=>{if(event.key==='Escape')details.open=false;});
+      details.addEventListener('toggle',()=>{if(details.open)placePanel(header,panel);});
+      window.addEventListener('resize',()=>{if(details.open)placePanel(header,panel);},{passive:true});
+      window.addEventListener('orientationchange',()=>{if(details.open)placePanel(header,panel);},{passive:true});
+      document.addEventListener('click',e=>{if(!details.contains(e.target))details.open=false;});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')details.open=false;});
     });
   };
 
