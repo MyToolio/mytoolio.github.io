@@ -13,7 +13,84 @@ function roundedRect(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x
 function drawCell(c,img,x,y,w,h,mode,r){c.save();roundedRect(c,x,y,w,h,r);c.clip();if(mode==='cover'){const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}else{const s=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}c.restore()}
 function layoutDimensions(layout,w,h,gap,cols){if(layout==='horizontal')return {width:items.length*w+(items.length-1)*gap,height:h,cols:items.length};if(layout==='vertical')return {width:w,height:items.length*h+(items.length-1)*gap,cols:1};const rows=Math.ceil(items.length/cols);return {width:cols*w+(cols-1)*gap,height:rows*h+(rows-1)*gap,cols}}
 function originalLayout(layout,gap,pad,cols){const count=items.length,rows=layout==='vertical'?count:Math.ceil(count/cols),ncols=layout==='horizontal'?count:layout==='vertical'?1:cols;const cw=Array(ncols).fill(0),rh=Array(rows).fill(0);items.forEach((it,i)=>{const col=layout==='horizontal'?i:layout==='vertical'?0:i%ncols,row=layout==='horizontal'?0:layout==='vertical'?i:Math.floor(i/ncols);cw[col]=Math.max(cw[col],it.image.naturalWidth);rh[row]=Math.max(rh[row],it.image.naturalHeight)});const xs=[],ys=[];let acc=pad;cw.forEach((v,i)=>{xs[i]=acc;acc+=v+gap});const width=acc-gap+pad;acc=pad;rh.forEach((v,i)=>{ys[i]=acc;acc+=v+gap});const height=acc-gap+pad;const positions=items.map((it,i)=>{const col=layout==='horizontal'?i:layout==='vertical'?0:i%ncols,row=layout==='horizontal'?0:layout==='vertical'?i:Math.floor(i/ncols);return {x:xs[col]+Math.round((cw[col]-it.image.naturalWidth)/2),y:ys[row]+Math.round((rh[row]-it.image.naturalHeight)/2)}});return {width,height,positions}}
-async function merge(){if(busy||items.length<2)return;try{const gap=val('gap',0,100),pad=val('padding',0,200),mode=selected('fit'),original=mode==='original',w=original?0:val('cellWidth',100,3000),h=original?0:val('cellHeight',100,3000),radius=original?0:val('radius',0,100),scale=original?1:Number(selected('scale')),layout=selected('layout'),cols=Number(selected('columns'));if(items.some(x=>!x.image))throw Error('Please wait until all image previews finish loading.');const d=original?originalLayout(layout,gap,pad,cols):layoutDimensions(layout,w,h,gap,cols),ow=Math.round((original?d.width:d.width+pad*2)*scale),oh=Math.round((original?d.height:d.height+pad*2)*scale);if(ow*oh>50000000)throw Error('This composition is too large for a safe browser export. Reduce cell size, padding or output scale.');busy=true;$('makeMerge').disabled=true;$('download').disabled=true;say('Creating your merged image…');const out=document.createElement('canvas');out.width=ow;out.height=oh;const c=out.getContext('2d');const transparent=$('transparent').checked,type=selected('format');if(!transparent||type==='image/jpeg'){c.fillStyle=type==='image/jpeg'?'#ffffff':$('background').value;c.fillRect(0,0,ow,oh)}const unit=(n)=>Math.round(n*scale),cw=unit(w),ch=unit(h),g=unit(gap),p=unit(pad),r=unit(radius);if(original){items.forEach((it,i)=>c.drawImage(it.image,d.positions[i].x,d.positions[i].y))}else{items.forEach((it,i)=>{let x=p,y=p;if(layout==='horizontal')x=p+i*(cw+g);else if(layout==='vertical')y=p+i*(ch+g);else{x=p+(i%d.cols)*(cw+g);y=p+Math.floor(i/d.cols)*(ch+g)}drawCell(c,it.image,x,y,cw,ch,mode,r)})}const quality=Number($('quality').value)/100;const exportType=original?'image/png':type;const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(Error('Could not export the image. Try PNG or a smaller size.')),exportType,quality));if(blob.size>MAX_OUTPUT)throw Error('The merged image exceeds the 250 MB output safety limit. Reduce dimensions or output scale.');revokeResult();resultBlob=blob;resultExt=exportType==='image/jpeg'?'jpg':exportType==='image/webp'?'webp':'png';resultURL=URL.createObjectURL(blob);canvas.width=ow;canvas.height=oh;ctx.clearRect(0,0,ow,oh);ctx.drawImage(out,0,0);$('previewWrap').hidden=false;$('previewPlaceholder').hidden=true;$('outputInfo').textContent=ow+' × '+oh+' px · '+(blob.size/1024/1024).toFixed(2)+' MB · Live';$('download').disabled=false;say('Done! Your '+items.length+' images have been merged.');}catch(e){say(e.message,true)}finally{busy=false;$('makeMerge').disabled=items.length<2;$('clearAll').disabled=!items.length;renderList()}}
+async function encodeCanvas(source,type,quality){
+ return new Promise((resolve,reject)=>source.toBlob(blob=>blob?resolve(blob):reject(Error('Could not export the image. Try another format or smaller dimensions.')),type,quality));
+}
+async function merge(){
+ if(busy||items.length<2)return;
+ try{
+  const gap=val('gap',0,100),pad=val('padding',0,200),mode=selected('fit'),original=mode==='original',w=original?0:val('cellWidth',100,3000),h=original?0:val('cellHeight',100,3000),radius=original?0:val('radius',0,100),scale=original?1:Number(selected('scale')),layout=selected('layout'),cols=Number(selected('columns'));
+  if(items.some(x=>!x.image))throw Error('Please wait until all image previews finish loading.');
+  const d=original?originalLayout(layout,gap,pad,cols):layoutDimensions(layout,w,h,gap,cols);
+  let ow=Math.round((original?d.width:d.width+pad*2)*scale),oh=Math.round((original?d.height:d.height+pad*2)*scale);
+  if(ow*oh>50000000)throw Error('This composition is too large for a safe browser export. Reduce cell size, padding or output scale.');
+  busy=true;$('makeMerge').disabled=true;$('download').disabled=true;say('Creating and optimizing your merged image (maximum 5 MB)…');
+  const out=document.createElement('canvas');out.width=ow;out.height=oh;
+  const c=out.getContext('2d');
+  const transparent=$('transparent').checked,type=selected('format');
+  if(!transparent||type==='image/jpeg'){c.fillStyle=type==='image/jpeg'?'#ffffff':$('background').value;c.fillRect(0,0,ow,oh)}
+  const unit=n=>Math.round(n*scale),cw=unit(w),ch=unit(h),g=unit(gap),p=unit(pad),r=unit(radius);
+  if(original){items.forEach((it,i)=>c.drawImage(it.image,d.positions[i].x,d.positions[i].y))}
+  else{items.forEach((it,i)=>{let x=p,y=p;if(layout==='horizontal')x=p+i*(cw+g);else if(layout==='vertical')y=p+i*(ch+g);else{x=p+(i%d.cols)*(cw+g);y=p+Math.floor(i/d.cols)*(ch+g)}drawCell(c,it.image,x,y,cw,ch,mode,r)})}
+
+  const maxBytes=5*1024*1024;
+  let exportType=original?'image/png':type;
+  let quality=Number($('quality').value)/100;
+  let outputCanvas=out;
+  let blob=await encodeCanvas(outputCanvas,exportType,quality);
+  let optimized=false;
+
+  // PNG can be very large; try WebP first because it also preserves transparency.
+  if(blob.size>maxBytes&&exportType==='image/png'){
+   const webp=await encodeCanvas(outputCanvas,'image/webp',0.92);
+   if(webp.type==='image/webp'){blob=webp;exportType='image/webp';quality=0.92;optimized=true}
+  }
+
+  // Find the highest useful lossy quality that stays within the requested file-size limit.
+  if(blob.size>maxBytes&&(exportType==='image/jpeg'||exportType==='image/webp')){
+   let low=0.18,high=quality,best=null,bestQuality=low;
+   const minimum=await encodeCanvas(outputCanvas,exportType,low);
+   if(minimum.size<=maxBytes){best=minimum;bestQuality=low}
+   for(let i=0;i<8;i++){
+    const mid=(low+high)/2,candidate=await encodeCanvas(outputCanvas,exportType,mid);
+    if(candidate.size<=maxBytes){best=candidate;bestQuality=mid;low=mid}else high=mid;
+   }
+   if(best){blob=best;quality=bestQuality;optimized=true}
+   else{blob=minimum;quality=low;optimized=true}
+  }
+
+  // If quality alone is not enough (or PNG/WebP is unavailable), reduce dimensions gradually.
+  if(blob.size>maxBytes){
+   let factor=0.9,attempt=0;
+   while(blob.size>maxBytes&&attempt<45&&Math.max(outputCanvas.width,outputCanvas.height)>240){
+    const next=document.createElement('canvas');
+    next.width=Math.max(1,Math.round(ow*factor));
+    next.height=Math.max(1,Math.round(oh*factor));
+    next.getContext('2d').drawImage(out,0,0,next.width,next.height);
+    outputCanvas=next;
+    blob=await encodeCanvas(outputCanvas,exportType,quality);
+    if(blob.size>maxBytes&&(exportType==='image/jpeg'||exportType==='image/webp')){
+     const lowQuality=await encodeCanvas(outputCanvas,exportType,0.18);
+     if(lowQuality.size<=maxBytes){blob=lowQuality;quality=0.18}
+    }
+    factor*=0.9;attempt++;optimized=true;
+   }
+  }
+  if(blob.size>maxBytes)throw Error('Could not reach the 5 MB limit with this format. Try JPG/WebP or reduce the image dimensions and merge again.');
+
+  ow=outputCanvas.width;oh=outputCanvas.height;
+  exportType=blob.type||exportType;
+  revokeResult();resultBlob=blob;
+  resultExt=exportType==='image/jpeg'?'jpg':exportType==='image/webp'?'webp':'png';
+  resultURL=URL.createObjectURL(blob);
+  canvas.width=ow;canvas.height=oh;ctx.clearRect(0,0,ow,oh);ctx.drawImage(outputCanvas,0,0);
+  $('previewWrap').hidden=false;$('previewPlaceholder').hidden=true;
+  $('outputInfo').textContent=ow+' × '+oh+' px · '+(blob.size/1024/1024).toFixed(2)+' MB · '+resultExt.toUpperCase()+(optimized?' · Optimized':'');
+  $('download').disabled=false;
+  say('Done! Merged image is '+(blob.size/1024/1024).toFixed(2)+' MB (maximum 5 MB).'+(optimized?' It was automatically optimized.':''));
+ }catch(e){say(e.message,true)}
+ finally{busy=false;$('makeMerge').disabled=items.length<2;$('clearAll').disabled=!items.length;renderList()}
+}
 $('browse').addEventListener('click',()=>input.click());input.addEventListener('change',e=>{add(e.target.files);input.value=''});drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');add(e.dataTransfer.files)});$('clearAll').addEventListener('click',()=>{if(busy)return;items.forEach(x=>URL.revokeObjectURL(x.url));items=[];renderList();resetPreview();say('All images removed.')});$('makeMerge').addEventListener('click',merge);$('download').addEventListener('click',()=>{if(!resultURL)return;const a=document.createElement('a');a.href=resultURL;a.download='toolio-merged-image.'+resultExt;document.body.append(a);a.click();a.remove()});
 document.querySelectorAll('.merge-choice button').forEach(button=>button.addEventListener('click',()=>{const group=button.closest('.merge-choice');group.querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});applyChoice(group.dataset.choice)}));
 function applyChoice(id){if(id==='fit'){const original=selected('fit')==='original';const fmt=document.querySelector('.merge-choice[data-choice="format"]');fmt.querySelectorAll('button').forEach(b=>{b.disabled=original&&b.dataset.value!=='image/png';if(original){const active=b.dataset.value==='image/png';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}});const sc=document.querySelector('.merge-choice[data-choice="scale"]');sc.querySelectorAll('button').forEach(b=>{b.disabled=original&&b.dataset.value!=='1';if(original){const active=b.dataset.value==='1';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}});if(original){$('quality').value='100';$('qualityValue').textContent='100%'}}if(id==='layout')$('columnsWrap').style.display=selected('layout')==='grid'?'block':'none';if(id==='format'){$('quality').disabled=selected('format')==='image/png';$('qualityWrap').style.opacity=$('quality').disabled?'.45':'1';$('transparent').disabled=selected('format')==='image/jpeg';if($('transparent').disabled)$('transparent').checked=false}scheduleMerge()}
