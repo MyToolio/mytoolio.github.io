@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const input = $('qrInput'), result = $('qrResult'), preview = $('qrPreview'), status = $('qrStatus');
-  let currentSvg = '', currentPng = '';
+  let currentSvg = '', currentPng = '';let busy=false;
   const setStatus = message => { status.textContent = message; };
   function makeSvgDataUrl(svg) {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -20,13 +20,13 @@
       return canvas.toDataURL('image/png');
     } finally { URL.revokeObjectURL(url); }
   }
-  $('sample').addEventListener('click', () => { input.value = 'https://example.com'; input.focus(); setStatus('Sample added. Generate your QR code.'); });
-  $('clear').addEventListener('click', () => { input.value = ''; result.hidden = true; preview.replaceChildren(); currentSvg = ''; currentPng = ''; setStatus('Cleared.'); input.focus(); });
+  function clearResult(){currentSvg='';currentPng='';result.hidden=true;preview.replaceChildren();}\n  [input,$('qrLevel'),$('qrSize'),$('qrMargin')].forEach(el=>el.addEventListener('input',clearResult));\n  $('sample').addEventListener('click', () => { input.value = 'https://example.com'; input.focus(); setStatus('Sample added. Generate your QR code.'); });
+  $('clear').addEventListener('click', () => { input.value = ''; clearResult(); setStatus('Cleared.'); input.focus(); });
   $('generate').addEventListener('click', async () => {
-    const value = input.value.trim();
+    if(busy)return;const value = input.value.trim();
     if (!value) { setStatus('Enter a link or some text first.'); input.focus(); return; }
-    if (typeof qrcode !== 'function') { setStatus('QR library could not load. Check your connection and refresh.'); return; }
-    const button = $('generate'); button.disabled = true; setStatus('Generating your QR code…');
+    if(value.length>2000){setStatus('Please keep QR content to 2,000 characters or fewer.');return;}\n    if (typeof qrcode !== 'function') { setStatus('QR library could not load. Check your connection and refresh.'); return; }
+    const button = $('generate'); busy=true;button.disabled = true; setStatus('Generating your QR code…');
     try {
       const qr = qrcode(0, $('qrLevel').value);
       qr.addData(value, 'Byte'); qr.make();
@@ -46,7 +46,7 @@
     } catch (error) {
       setStatus(error && error.message ? error.message : 'Could not generate this QR code. Try shorter text.');
       result.hidden = true;
-    } finally { button.disabled = false; }
+    } finally { busy=false;button.disabled = false; }
   });
   $('downloadPng').addEventListener('click', () => {
     if (!currentPng) return;
