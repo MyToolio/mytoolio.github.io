@@ -21,7 +21,8 @@
     } finally { URL.revokeObjectURL(url); }
   }
   function clearResult(){currentSvg='';currentPng='';result.hidden=true;preview.replaceChildren();}
-  [input,$('qrLevel'),$('qrSize'),$('qrMargin')].forEach(el=>{el.addEventListener('input',clearResult);el.addEventListener('change',clearResult)});\n  $('sample').addEventListener('click', () => { clearResult();input.value = 'https://example.com'; input.focus(); setStatus('Sample added. Generate your QR code.'); });
+  [input,$('qrLevel'),$('qrSize'),$('qrMargin')].forEach(el=>{el.addEventListener('input',clearResult);el.addEventListener('change',clearResult)});
+  $('sample').addEventListener('click', () => { clearResult();input.value = 'https://example.com'; input.focus(); setStatus('Sample added. Generate your QR code.'); });
   $('clear').addEventListener('click', () => { input.value = ''; clearResult(); setStatus('Cleared.'); input.focus(); });
   $('generate').addEventListener('click', async () => {
     if(busy)return;const value = input.value.trim();
