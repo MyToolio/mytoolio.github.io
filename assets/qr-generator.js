@@ -29,7 +29,7 @@
     if (!value) { setStatus('Enter a link or some text first.'); input.focus(); return; }
     if(value.length>2000){setStatus('Please keep QR content to 2,000 characters or fewer.');return;}
     if (typeof qrcode !== 'function') { setStatus('QR library could not load. Check your connection and refresh.'); return; }
-    const button = $('generate'); busy=true;button.disabled = true; setStatus('Generating your QR code…');
+    const button = $('generate'); const locked = [input,$('qrLevel'),$('qrSize'),$('qrMargin'),$('sample'),$('clear'),$('downloadPng'),$('downloadSvg')]; const previous = locked.map(el=>el.disabled); clearResult(); busy=true;locked.forEach(el=>el.disabled=true);button.disabled = true; setStatus('Generating your QR code…');
     try {
       const qr = qrcode(0, $('qrLevel').value);
       qr.addData(value, 'Byte'); qr.make();
@@ -49,7 +49,7 @@
     } catch (error) {
       setStatus(error && error.message ? error.message : 'Could not generate this QR code. Try shorter text.');
       result.hidden = true;
-    } finally { busy=false;button.disabled = false; }
+    } finally { busy=false;locked.forEach((el,i)=>el.disabled=previous[i]);button.disabled = false; }
   });
   $('downloadPng').addEventListener('click', () => {
     if (!currentPng) return;
