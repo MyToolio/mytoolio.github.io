@@ -140,3 +140,22 @@ button{ -webkit-tap-highlight-color:transparent }
     max-width:calc(100vw - 40px);
   }
 }
+
+/* FINAL FIX: anchor the All Tools panel to the viewport, not the nav/header.
+   This avoids offset drift caused by the dropdown trigger and centered header. */
+@media (min-width: 761px) {
+  .site-header .tool-menu { position: static !important; }
+  .site-header .tool-mega {
+    position: fixed !important;
+    top: 97px !important;
+    left: 50vw !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(1100px, calc(100vw - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: calc(100vh - 120px) !important;
+    overflow-y: auto !important;
+    z-index: 9999 !important;
+  }
+}
