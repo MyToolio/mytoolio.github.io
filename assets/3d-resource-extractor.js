@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id), files=$('xrFiles'), status=$('xrStatus'), meta=$('xrMeta'), preview=$('xrPreview'), zipBtn=$('xrZip');
 let zip=null, urls=[],busy=false;
 function say(s){status.textContent=s}
+files.addEventListener('change',()=>{zip=null;zipBtn.disabled=true;preview.replaceChildren();urls.forEach(URL.revokeObjectURL);urls=[];meta.textContent='';say('New model selection ready. Run extraction to create a fresh resource package.')});
 function clean(n){return (n||'resource').split('/').pop().replace(/[^a-z0-9._-]/gi,'_')||'resource'}
 function bytesFromData(uri){const m=uri.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);if(!m)throw Error('Invalid data URI');const raw=m[2]?atob(m[3]):decodeURIComponent(m[3]);const a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return {bytes:a,mime:m[1]||'application/octet-stream'}}
 function ext(mime){return ({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/ktx2':'ktx2','image/avif':'avif'})[mime]||'bin'}
