@@ -217,3 +217,8 @@ html.touch-device .site-header .tool-mega .menu-soon {
   font-size: 12px !important;
 }
 html.touch-device .site-header .tool-mega em { flex-shrink: 0; }
+
+
+/* All Tools menu: keep the panel hidden while its native details control is closed. */
+.site-header .tool-menu:not([open]) > .tool-mega { display: none !important; }
+.site-header .tool-menu[open] > .tool-mega { display: grid !important; }
