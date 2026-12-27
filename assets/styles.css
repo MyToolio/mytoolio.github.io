@@ -413,54 +413,52 @@ main:focus{outline:none}
 }
 
 
-/* Desktop All Tools menu: use a clean two-column category layout.
-   The previous five-column parent grid was placing sections in separate
-   narrow tracks and fighting the card layout. */
+/* Desktop All Tools menu: stable full-width panel with sections stacked vertically.
+   Keep the panel out of CSS grid: only each section's cards use a grid. */
 @media (min-width: 761px) {
   .site-header .tool-menu[open] > .tool-mega {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: start;
-    gap: 14px 18px !important;
+    display: block !important;
+    position: fixed !important;
     width: min(1080px, calc(100vw - 40px)) !important;
     max-width: calc(100vw - 40px) !important;
+    box-sizing: border-box !important;
     padding: 20px !important;
+    overflow-x: hidden !important;
   }
   .site-header .tool-menu[open] > .tool-mega > .tool-menu-top,
   .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories,
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section,
   .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta {
-    grid-column: 1 / -1 !important;
-    min-width: 0;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-section {
-    display: block;
-    min-width: 0;
-    margin: 2px 0 8px !important;
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
   }
   .site-header .tool-menu[open] .tool-menu-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 9px !important;
   }
   .site-header .tool-menu[open] .tool-menu-card {
-    min-width: 0;
-    min-height: 58px;
+    min-width: 0 !important;
+    width: auto !important;
+    min-height: 60px !important;
+    box-sizing: border-box !important;
   }
   .site-header .tool-menu[open] .tool-menu-copy strong,
   .site-header .tool-menu[open] .tool-menu-copy small {
-    overflow-wrap: anywhere;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
   }
 }
-@media (min-width: 761px) and (max-width: 900px) {
-  .site-header .tool-menu[open] > .tool-mega {
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: calc(100vw - 32px) !important;
-  }
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top,
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories,
-  .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta {
-    grid-column: 1 !important;
-  }
+@media (min-width: 761px) and (max-width: 1000px) {
   .site-header .tool-menu[open] .tool-menu-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
