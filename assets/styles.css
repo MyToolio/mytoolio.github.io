@@ -630,7 +630,6 @@ main:focus{outline:none}
 }
 @media (max-width: 760px) {
   .tool-menu-panel {
-    top: 76px !important;
     left: 8px !important;
     right: 8px !important;
     width: auto !important;
