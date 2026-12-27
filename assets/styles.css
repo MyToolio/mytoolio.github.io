@@ -3294,9 +3294,9 @@ img,video,canvas,iframe {
   max-width:100%;
 }
 
+/* Keep each page's own content width; only prevent flex/grid overflow. */
 main,.tool-page,.guide-wrap,.legal-page {
   min-width:0;
-  max-width:100%;
 }
 
 pre,.code-output,.code-block,.output-code {
