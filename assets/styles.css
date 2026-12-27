@@ -159,3 +159,33 @@ button{ -webkit-tap-highlight-color:transparent }
     z-index: 9999 !important;
   }
 }
+
+/* Touch-device safeguard: mobile browsers using "Desktop site" can report a
+   wide CSS viewport. Detect touch input as well, so the mega menu never
+   keeps the five-column desktop layout or gets clipped off-screen. */
+@media (hover: none) and (pointer: coarse) {
+  .site-header .tool-menu { position: static !important; }
+  .site-header .tool-mega {
+    position: fixed !important;
+    top: 82px !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 98px) !important;
+    overflow: auto !important;
+    transform: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 17px !important;
+    z-index: 99999 !important;
+  }
+  .site-header .tool-mega section { min-width: 0; }
+  .site-header .tool-mega a,
+  .site-header .tool-mega .menu-soon {
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+}
