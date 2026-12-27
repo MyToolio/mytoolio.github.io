@@ -36,3 +36,5 @@ https://mytoolio.github.io/3d-resource-extractor.html
 https://mytoolio.github.io/3d-voxelizer.html
 https://mytoolio.github.io/image-to-autocad.html
 https://mytoolio.github.io/guides/split-pdf-pages.html
+https://mytoolio.github.io/guides/convert-word-pdf.html
+https://mytoolio.github.io/guides/convert-jpg-png-webp.html
