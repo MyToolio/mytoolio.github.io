@@ -504,3 +504,7 @@ main:focus{outline:none}
   .site-header .tool-menu[open] > .tool-mega > .tool-menu-section { display: block !important; }
   .site-header .tool-menu[open] .tool-menu-cards { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* Respect the hidden state used by the All Tools search and category filters. */
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-section[hidden],
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-cta[hidden] { display: none !important; }
