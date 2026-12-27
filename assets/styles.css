@@ -3299,6 +3299,18 @@ main:focus {
 }
 
 /* Editorial guide sections beneath individual tools. */
+.tool-page .compressor-panel .tool-guide {
+  width:100%;
+  max-width:780px;
+  margin:34px auto 4px;
+  padding:28px 12px 8px;
+  box-sizing:border-box;
+  background:transparent;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  box-shadow:none;
+}
 .tool-guide {
   max-width:950px;
   margin:0 auto 72px;
