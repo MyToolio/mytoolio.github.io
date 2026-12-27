@@ -257,3 +257,29 @@ html.touch-device .site-header .tool-mega em { flex-shrink: 0; }
   .site-header nav > a[href*="#tools"],
   .site-header nav > a[href*="guides.html"] { font-size:10px; }
 }
+
+
+/* Mobile navigation specificity fix: override the older :not(.menu-home) rule. */
+@media (max-width: 760px) {
+  .site-header nav > a:not(.menu-home)[href*="#tools"],
+  .site-header nav > a:not(.menu-home)[href*="guides.html"] {
+    display: inline-flex !important;
+    align-items: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .site-header nav {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .site-header nav > .tool-menu {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 360px) {
+  .site-header nav > a:not(.menu-home)[href*="#tools"],
+  .site-header nav > a:not(.menu-home)[href*="guides.html"] {
+    font-size: 10px !important;
+  }
+}
