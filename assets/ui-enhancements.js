@@ -98,16 +98,17 @@
       const set=(k,v)=>panel.style.setProperty(k,v,'important');
       set('position','fixed');set('top',top+'px');set('bottom','auto');
       set('left',mobile?'12px':'50%');set('right',mobile?'12px':'auto');
-      set('width',mobile?'auto':'min(1100px, calc(100vw - 40px))');
+      set('width',mobile?'auto':'min(760px, calc(100vw - 40px))');
       set('max-width',mobile?'none':'calc(100vw - 40px)');
       set('max-height','calc(100dvh - '+(top+16)+'px)');
       set('overflow-x','hidden');set('overflow-y','auto');
       set('transform',mobile?'none':'translateX(-50%)');set('box-sizing','border-box');
-      set('z-index','2147483000');set('display','grid');
-      set('grid-template-columns',mobile?'repeat(2,minmax(0,1fr))':'repeat(5,minmax(0,1fr))');
-      set('gap',mobile?'14px':'17px');set('padding',mobile?'16px':'24px');
-      panel.querySelectorAll('section').forEach(s=>s.style.minWidth='0');
-      panel.querySelectorAll('a').forEach(l=>{l.style.minWidth='0';l.style.whiteSpace='normal';l.style.overflowWrap='anywhere';if(mobile)l.style.fontSize='12px';});
+      set('z-index','2147483000');set('display','block');set('padding',mobile?'10px':'14px');
+      panel.querySelectorAll('.tool-menu-group').forEach(d=>{d.style.border='1px solid var(--border-color, rgba(148,163,184,.25))';d.style.borderRadius='12px';d.style.marginBottom='8px';d.style.overflow='hidden';});
+      panel.querySelectorAll('.tool-menu-group > summary').forEach(s=>{s.style.cursor='pointer';s.style.listStyle='none';s.style.padding=mobile?'13px 12px':'14px 16px';s.style.fontWeight='700';s.style.display='flex';s.style.alignItems='center';});
+      panel.querySelectorAll('.tool-menu-links').forEach(g=>{g.style.display='grid';g.style.gridTemplateColumns=mobile?'repeat(2,minmax(0,1fr))':'repeat(3,minmax(0,1fr))';g.style.gap='7px';g.style.padding=mobile?'0 10px 12px':'0 14px 14px';});
+      panel.querySelectorAll('.tool-menu-links a').forEach(l=>{l.style.display='block';l.style.minWidth='0';l.style.padding='8px 9px';l.style.borderRadius='8px';l.style.background='rgba(148,163,184,.09)';l.style.fontSize=mobile?'12px':'13px';l.style.whiteSpace='normal';l.style.overflowWrap='anywhere';l.style.textDecoration='none';});
+      const cta=panel.querySelector('.tool-menu-cta');if(cta){cta.style.padding='8px 4px 2px';cta.style.textAlign='center';}
     };
     document.querySelectorAll('.site-header').forEach(header=>{
       if(header.querySelector('.tool-menu'))return;
@@ -116,22 +117,21 @@
       const summary=document.createElement('summary');summary.textContent='All tools';details.appendChild(summary);
       const panel=document.createElement('div');panel.className='tool-mega';
       const groups=[
-        ['File converters',[['Image converter','converter.html'],['Image to SVG','vector-converter.html'],['Document converter','pdf-to-images.html'],['Word ↔ PDF','word-pdf-converter.html'],['EPUB to TXT','ebook-converter.html'],['ZIP archive','archive-tool.html']]],
-        ['Images & PDF',[['Image compressor','compressor.html'],['Image resizer','resizer.html'],['Image merger','image-merger.html'],['PDF merger','pdf-merger.html'],['PDF splitter','pdf-splitter.html'],['PDF compressor','pdf-compressor.html'],['PDF ↔ Images','pdf-to-images.html']]],
-        ['Text & Developer',[['Word counter','word-counter.html'],['Text case converter','text-case.html'],['JSON formatter','json-formatter.html'],['Base64 encoder / decoder','base64.html'],['URL encoder / decoder','url-encoder.html'],['QR code generator','qr-generator.html']]],
-        ['3D model tools',[['Merge 3D models','stl-toolkit.html'],['3D model compressor','stl-toolkit.html'],['3D resource extractor','3d-resource-extractor.html'],['3D voxelizer','3d-voxelizer.html'],['3D model designer','3d-studio.html'],['Image to AutoCAD','image-to-autocad.html'],['Mesh cleanup','stl-toolkit.html']]],
-        ['Creative tools',[['Create 3D height map','3d-studio.html#height-map'],['Create spare part','part-maker.html'],['Create keychain','part-maker.html'],['Create lithophane','3d-studio.html#lithophane'],['GIF frame extractor','gif-extractor.html'],['Text to STL','3d-studio.html#text']]],
-        ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['YouTube thumbnail viewer','youtube-thumbnail-viewer.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['UTM link builder','utm-builder.html']]],
-        ['SEO tools',[['Meta tag preview','meta-tag-preview.html'],['Robots.txt generator','robots-txt-generator.html'],['JSON-LD schema generator','schema-markup-generator.html']]],
-        ['YouTube publishing',[['YouTube tag helper','youtube-tag-helper.html'],['SRT to VTT converter','srt-vtt-converter.html']]],
-        ['Specialized converters',[['HEIC to JPG','heic-to-jpg-converter.html'],['SVG to PNG / JPG','svg-to-image-converter.html']]],
-        ['Creator workflow',[['YouTube chapters formatter','youtube-chapters-formatter.html'],['Thumbnail A/B comparison','thumbnail-ab-compare.html']]],
-        ['Data converters',[['CSV ↔ JSON converter','csv-json-converter.html'],['XML ↔ JSON converter','xml-json-converter.html']]]
+        ['Popular tools',[['Image compressor','compressor.html'],['Image converter','converter.html'],['Image resizer','resizer.html'],['Word ↔ PDF','word-pdf-converter.html'],['PDF ↔ Images','pdf-to-images.html'],['QR code generator','qr-generator.html'],['Password generator','password-generator.html'],['Word counter','word-counter.html']]],
+        ['Images & PDF',[['Image merger','image-merger.html'],['Image cropper','image-cropper.html'],['HEIC to JPG','heic-to-jpg-converter.html'],['SVG to PNG / JPG','svg-to-image-converter.html'],['PDF merger','pdf-merger.html'],['PDF splitter','pdf-splitter.html'],['PDF compressor','pdf-compressor.html']]],
+        ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['Thumbnail viewer','youtube-thumbnail-viewer.html'],['Thumbnail A/B comparison','thumbnail-ab-compare.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['YouTube tag helper','youtube-tag-helper.html'],['YouTube chapters formatter','youtube-chapters-formatter.html'],['SRT to VTT','srt-vtt-converter.html'],['UTM link builder','utm-builder.html']]],
+        ['SEO & website',[['Meta tag preview','meta-tag-preview.html'],['Robots.txt generator','robots-txt-generator.html'],['JSON-LD schema generator','schema-markup-generator.html']]],
+        ['Text, data & developer',[['Text case converter','text-case.html'],['JSON formatter','json-formatter.html'],['CSV ↔ JSON','csv-json-converter.html'],['XML ↔ JSON','xml-json-converter.html'],['Base64 encoder / decoder','base64.html'],['URL encoder / decoder','url-encoder.html'],['Age calculator','age-calculator.html'],['Percentage calculator','percentage-calculator.html']]],
+        ['3D, CAD & creative',[['3D model tools','stl-toolkit.html'],['3D resource extractor','3d-resource-extractor.html'],['3D voxelizer','3d-voxelizer.html'],['3D shape designer','3d-studio.html'],['Create keychain / spare part','part-maker.html'],['Image to AutoCAD','image-to-autocad.html'],['GIF frame extractor','gif-extractor.html'],['Vector converter','vector-converter.html']]],
+        ['Files & utilities',[['ZIP archive tool','archive-tool.html'],['EPUB to TXT','ebook-converter.html'],['Invoice generator','invoice-generator.html']]]
       ];
       groups.forEach(([heading,items])=>{
-        const section=document.createElement('section'),h=document.createElement('h3');h.textContent=heading;section.appendChild(h);
-        items.forEach(([label,url])=>{const link=document.createElement('a');link.href=url;link.className='menu-live';link.textContent=label;const tag=document.createElement('em');tag.textContent='READY';link.appendChild(tag);section.appendChild(link);});
-        panel.appendChild(section);
+        const group=document.createElement('details');group.className='tool-menu-group';
+        const title=document.createElement('summary');title.textContent=heading+' · '+items.length;group.appendChild(title);
+        const links=document.createElement('div');links.className='tool-menu-links';
+        items.forEach(([label,url])=>{const link=document.createElement('a');link.href=url;link.className='menu-live';link.textContent=label;links.appendChild(link);});
+        group.appendChild(links);panel.appendChild(group);
+        group.addEventListener('toggle',()=>{if(group.open)panel.querySelectorAll('.tool-menu-group').forEach(other=>{if(other!==group)other.open=false;});});
       });
       const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='Explore all tools →';cta.appendChild(all);panel.appendChild(cta);
       details.appendChild(panel);nav.insertBefore(details,nav.firstChild);
