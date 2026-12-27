@@ -50,12 +50,12 @@
   });
   $('downloadPng').addEventListener('click', () => {
     if (!currentPng) return;
-    const a = document.createElement('a'); a.href = currentPng; a.download = 'futuretech-qr-code.png'; a.click();
+    const a = document.createElement('a'); a.href = currentPng; a.download = 'toolio-qr-code.png'; a.click();
   });
   $('downloadSvg').addEventListener('click', () => {
     if (!currentSvg) return;
     const url = URL.createObjectURL(new Blob([currentSvg], {type:'image/svg+xml;charset=utf-8'}));
-    const a = document.createElement('a'); a.href = url; a.download = 'futuretech-qr-code.svg'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = 'toolio-qr-code.svg'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 })();
