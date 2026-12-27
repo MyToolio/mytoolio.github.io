@@ -767,3 +767,8 @@ main:focus{outline:none}
   .site-header > .tool-menu > summary{padding:8px!important;font-size:11px!important}
   .site-header > .header-cta{padding:8px!important;font-size:11px!important}
 }
+
+
+/* Keep the detached All Tools panel closed until its trigger is opened. */
+.tool-menu-panel:not(.is-open){display:none!important}
+.tool-menu-panel.is-open{display:block!important}
