@@ -508,3 +508,87 @@ main:focus{outline:none}
 /* Respect the hidden state used by the All Tools search and category filters. */
 .site-header .tool-menu[open] > .tool-mega > .tool-menu-section[hidden],
 .site-header .tool-menu[open] > .tool-mega > .tool-menu-cta[hidden] { display: none !important; }
+
+
+/* Zoom-safe All Tools panel: keep every category reachable at every viewport size. */
+.site-header .tool-menu[open] > .tool-mega {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: calc(100vh - 104px) !important;
+  max-height: calc(100dvh - 104px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box !important;
+  z-index: 2147483000 !important;
+}
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+  background: #f8f7ff !important;
+  padding-top: 5px !important;
+}
+.site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
+  position: sticky !important;
+  top: 62px !important;
+  z-index: 4 !important;
+  background: #f8f7ff !important;
+  padding-top: 7px !important;
+  padding-bottom: 10px !important;
+}
+.site-header .tool-menu[open] .tool-menu-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)) !important;
+}
+.site-header .tool-menu[open] .tool-menu-card {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+@media (max-width: 760px) {
+  .site-header .tool-menu[open] > .tool-mega {
+    left: 8px !important;
+    right: 8px !important;
+    max-height: calc(100vh - 96px) !important;
+    max-height: calc(100dvh - 96px) !important;
+    padding: 10px !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
+    top: 0 !important;
+    gap: 7px !important;
+    padding: 4px 0 9px !important;
+    margin-bottom: 5px !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
+    top: 88px !important;
+    margin: 0 -2px !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-card {
+    min-height: 50px !important;
+    padding: 9px 10px !important;
+  }
+  .site-header .tool-menu[open] .tool-menu-copy strong {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+@media (max-height: 560px) {
+  .site-header .tool-menu[open] > .tool-mega {
+    max-height: calc(100vh - 82px) !important;
+    max-height: calc(100dvh - 82px) !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-top {
+    position: static !important;
+  }
+  .site-header .tool-menu[open] > .tool-mega > .tool-menu-categories {
+    position: static !important;
+  }
+}
