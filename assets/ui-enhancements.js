@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const isTouchDevice = (navigator.maxTouchPoints > 0) || ('ontouchstart' in window);
+  document.documentElement.classList.toggle('touch-device', isTouchDevice);
   const enhanceSelect = select => {
     if (select.dataset.choiceEnhanced === 'true') return;
     const options = [...select.options];
