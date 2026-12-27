@@ -1,9 +1,10 @@
+/* ===== 01. Theme tokens and global foundation ===== */
 :root {
   --ink:#172033;
   --muted:#6c7688;
-  --blue:#4265e8;
-  --blue-dark:#3152d1;
-  --line:#e8ecf4;
+  --blue:#3f63df;
+  --blue-dark:#2f4fc2;
+  --line:#e5eaf2;
   --paper:#fff;
   --wash:#f5f7fc;
   --green:#16865d;
@@ -30,6 +31,7 @@ a {
   text-decoration:none;
 }
 
+/* ===== 02. Site header and landing-page layout ===== */
 .site-header {
   height:82px;
   max-width:1200px;
@@ -760,6 +762,7 @@ footer>small {
   font-size:9px;
 }
 
+/* ===== 03. Shared tool workspace and base controls ===== */
 .tool-page {
   max-width:1000px;
   margin:0 auto;
@@ -1128,6 +1131,7 @@ input[type=range] {
   }
 }
 
+/* ===== 04. Individual tool modules ===== */
 /* Image Converter */
 .converter-controls {
   display:grid;
@@ -2449,13 +2453,8 @@ input[type=range] {
   }
 }
 
+/* ===== 05. Shared control states and visual refinements ===== */
 /* Consistent controls and no-dropdown option panels */
-:root {
-  --blue:#3f63df;
-  --blue-dark:#2f4fc2;
-  --line:#e5eaf2;
-}
-
 button,a.button,.download-button {
   font-family:'Inter',sans-serif;
 }
@@ -2746,6 +2745,7 @@ button {
   }
 }
 
+/* ===== 06. All Tools navigation menu ===== */
 /* All Tools trigger and menu: one source of truth. */
 .site-header {
   position:relative;
@@ -3168,6 +3168,7 @@ button {
   }
 }
 
+/* ===== 07. SEO content, accessibility and responsive safety ===== */
 /* Helpful, tool-specific search content */
 .seo-content {
   max-width:900px;
