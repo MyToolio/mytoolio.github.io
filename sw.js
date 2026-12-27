@@ -1,4 +1,4 @@
-const CACHE_NAME = "toolio-shell-v11";
+const CACHE_NAME = "toolio-shell-v12";
 const SHELL = ["./", "./index.html", "./offline.html", "./assets/styles.css?v=20261227-mobilefix2", "./assets/ui-enhancements.js?v=20261227-mobilefix2", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,9 +18,20 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (url.pathname.includes("/assets/") || url.pathname.endsWith(".webmanifest")) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-      if (response && response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
-      return response;
-    })));
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      const refresh = fetch(request).then(async response => {
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      }).catch(() => cached);
+      if (cached) {
+        event.waitUntil(refresh.then(() => undefined));
+        return cached;
+      }
+      return refresh;
+    })());
   }
 });
