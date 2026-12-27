@@ -750,3 +750,20 @@ main:focus{outline:none}
  .tool-menu-panel .tool-menu-copy small{display:block!important;font-size:8.5px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
 }
 @media (max-width:390px){.tool-menu-panel .tool-menu-cards{grid-template-columns:1fr!important}}
+
+
+/* The All Tools trigger must be a direct header child: mobile hides the nav. */
+.site-header > .tool-menu{display:flex!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important}
+@media(max-width:760px){
+  .site-header nav{display:none!important}
+  .site-header > .tool-menu{display:flex!important;position:static!important;margin-left:auto!important}
+  .site-header > .tool-menu > summary{display:flex!important;align-items:center!important;min-height:40px!important;padding:9px 11px!important;border:1px solid #e1e5ef!important;border-radius:10px!important;background:#fff!important;white-space:nowrap!important;font-size:12px!important}
+  .site-header > .tool-menu > summary:after{margin-left:2px!important}
+  .site-header > .header-cta{white-space:nowrap!important;flex:0 0 auto!important}
+}
+@media(max-width:360px){
+  .site-header{padding-left:9px!important;padding-right:9px!important;gap:7px!important}
+  .site-header .brand{gap:6px!important}
+  .site-header > .tool-menu > summary{padding:8px!important;font-size:11px!important}
+  .site-header > .header-cta{padding:8px!important;font-size:11px!important}
+}
