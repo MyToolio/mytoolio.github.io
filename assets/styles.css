@@ -3289,6 +3289,15 @@ main:focus {
   }
 }
 
+/* Shared upload dropzones: keep the upload target readable on wide desktop screens. */
+.tool-page .dropzone {
+  width:100%;
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+  box-sizing:border-box;
+}
+
 /* Responsive safety layer for tool workspaces and long outputs. */
 img,video,canvas,iframe {
   max-width:100%;
