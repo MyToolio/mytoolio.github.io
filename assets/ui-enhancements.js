@@ -121,7 +121,9 @@
         ['Text & Developer',[['Word counter','word-counter.html'],['Text case converter','text-case.html'],['JSON formatter','json-formatter.html'],['Base64 encoder / decoder','base64.html'],['URL encoder / decoder','url-encoder.html'],['QR code generator','qr-generator.html']]],
         ['3D model tools',[['Merge 3D models','stl-toolkit.html'],['3D model compressor','stl-toolkit.html'],['3D resource extractor','3d-resource-extractor.html'],['3D voxelizer','3d-voxelizer.html'],['3D model designer','3d-studio.html'],['Image to AutoCAD','image-to-autocad.html'],['Mesh cleanup','stl-toolkit.html']]],
         ['Creative tools',[['Create 3D height map','3d-studio.html#height-map'],['Create spare part','part-maker.html'],['Create keychain','part-maker.html'],['Create lithophane','3d-studio.html#lithophane'],['GIF frame extractor','gif-extractor.html'],['Text to STL','3d-studio.html#text']]],
-        ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['YouTube thumbnail viewer','youtube-thumbnail-viewer.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['UTM link builder','utm-builder.html']]]
+        ['Content creators',[['YouTube thumbnail maker','youtube-thumbnail-maker.html'],['YouTube thumbnail viewer','youtube-thumbnail-viewer.html'],['Caption formatter','caption-formatter.html'],['Hashtag generator','hashtag-generator.html'],['YouTube description builder','youtube-description-builder.html'],['UTM link builder','utm-builder.html']]],
+        ['SEO tools',[['Meta tag preview','meta-tag-preview.html'],['Robots.txt generator','robots-txt-generator.html'],['JSON-LD schema generator','schema-markup-generator.html']]],
+        ['YouTube publishing',[['YouTube tag helper','youtube-tag-helper.html'],['SRT to VTT converter','srt-vtt-converter.html']]]
       ];
       groups.forEach(([heading,items])=>{
         const section=document.createElement('section'),h=document.createElement('h3');h.textContent=heading;section.appendChild(h);
