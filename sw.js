@@ -1,7 +1,18 @@
-const CACHE_NAME = "toolio-shell-v38";
-const SHELL = ["./", "./index.html", "./offline.html", "./assets/styles.css?v=20261228-fontfix1", "./assets/ui-enhancements.js?v=20261228-rootlinks", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
+const CACHE_NAME = "toolio-shell-v39";
+const SHELL = ["./", "./index.html", "./offline.html", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
+const REFRESH_ASSETS = ["./assets/styles.css?v=20261228-fontfix1", "./assets/ui-enhancements.js?v=20261228-rootlinks"];
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL);
+    for (const asset of REFRESH_ASSETS) {
+      const request = new Request(asset, {cache:"reload"});
+      const response = await fetch(request);
+      if (!response.ok) throw new Error("Could not refresh " + asset);
+      await cache.put(request, response);
+    }
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("toolio-") && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
