@@ -279,7 +279,10 @@
     settings.textContent = 'Cookie settings';
     settings.addEventListener('click', openPanel);
     const footer = document.querySelector('footer');
-    if (footer) footer.appendChild(settings);
+    if (footer) {
+      const footerLinks = footer.querySelector(':scope > div');
+      (footerLinks || footer).appendChild(settings);
+    }
   };
 
   const addSkipLink = () => {
