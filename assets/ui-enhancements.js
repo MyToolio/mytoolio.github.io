@@ -135,7 +135,7 @@
         const title=document.createElement('h3');title.textContent=group.name;section.appendChild(title);
         const grid=document.createElement('div');grid.className='tool-menu-cards';
         group.items.forEach(([icon,name,desc,url])=>{
-          const a=document.createElement('a');a.className='tool-menu-card';a.href=url;
+          const a=document.createElement('a');a.className='tool-menu-card';a.href='/'+url;
           const thumb=document.createElement('span');thumb.className='tool-menu-thumb';thumb.textContent=icon;
           const copy=document.createElement('span');copy.className='tool-menu-copy';
           const label=document.createElement('strong');label.textContent=name;
@@ -145,7 +145,7 @@
         section.appendChild(grid);sections.push(section);panel.appendChild(section);
       });
       panel.insertBefore(chips,panel.children[1]);
-      const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='advanced-tools.html';all.textContent='View complete tools library →';cta.appendChild(all);panel.appendChild(cta);
+      const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='/advanced-tools.html';all.textContent='View complete tools library →';cta.appendChild(all);panel.appendChild(cta);
       const filter=(query,group)=>{
         const q=query.trim().toLowerCase();let visible=0;
         sections.forEach((section,i)=>{
