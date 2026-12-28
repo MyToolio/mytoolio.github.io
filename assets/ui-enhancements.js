@@ -262,7 +262,15 @@
       if (action === 'save') { saveConsent(analytics.checked,advertising.checked); closeBanner(); closePanel(); }
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !panel.hidden) closePanel();
+      if (panel.hidden) return;
+      if (event.key === 'Escape') { closePanel(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(panel.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex]')).filter(el => el.offsetParent !== null);
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
     if (!readConsent()) banner.hidden = false;
     const settings = document.createElement('button');
