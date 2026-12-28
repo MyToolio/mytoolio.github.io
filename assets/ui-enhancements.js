@@ -245,8 +245,14 @@
       root.querySelector('[data-consent="close"]').focus();
     };
     const closePanel = () => {
+      const wasOpen = !panel.hidden;
       panel.hidden = true;
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      if (!wasOpen) return;
+      if (lastFocus && typeof lastFocus.focus === 'function' && !lastFocus.closest('[hidden]')) {
+        lastFocus.focus();
+      } else if (settings.isConnected) {
+        settings.focus();
+      }
     };
     const closeBanner = () => { banner.hidden = true; };
     const accept = () => { saveConsent(true,true); closeBanner(); closePanel(); };
