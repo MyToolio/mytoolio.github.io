@@ -16,6 +16,7 @@
  if(!supported.length)throw Error('No supported DXF entities found.');
  const values=(e,c)=>e.groups.filter(g=>g[0]===c).map(g=>g[1]);
  const first=(e,c,d=0)=>{const v=values(e,c)[0];return v===undefined?d:+v};
+ for(const e of supported){const codes=e.type==='LINE'?[10,20,11,21]:e.type==='LWPOLYLINE'?[10,20]:[10,20,40];for(const code of codes){const vals=values(e,code);if(!vals.length||vals.some(v=>!Number.isFinite(Number(v))))throw Error('DXF contains missing or invalid numeric coordinates.');}if((e.type==='CIRCLE'||e.type==='ARC')&&first(e,40)<=0)throw Error('DXF contains a circle or arc with an invalid radius.');if(e.type==='LWPOLYLINE'&&(values(e,10).length!==values(e,20).length||values(e,10).length<2))throw Error('DXF contains an incomplete polyline.');}
  const points=[];
  const arcPoints=(e)=>{const cx=first(e,10),cy=first(e,20),r=first(e,40),a=first(e,50)*Math.PI/180,b=first(e,51)*Math.PI/180;let sweep=(b-a+Math.PI*2)%(Math.PI*2);if(sweep===0)sweep=Math.PI*2;const n=Math.max(8,Math.ceil(sweep/(Math.PI/24)));for(let i=0;i<=n;i++){const t=a+sweep*i/n;points.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}};
  for(const e of supported){if(e.type==='LINE')points.push([first(e,10),first(e,20)],[first(e,11),first(e,21)]);else if(e.type==='CIRCLE'){const x=first(e,10),y=first(e,20),r=first(e,40);points.push([x-r,y-r],[x+r,y+r])}else if(e.type==='ARC')arcPoints(e);else{const xs=values(e,10).map(Number),ys=values(e,20).map(Number);for(let i=0;i<Math.min(xs.length,ys.length);i++)points.push([xs[i],ys[i]])}}
