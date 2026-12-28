@@ -20,7 +20,7 @@
       return canvas.toDataURL('image/png');
     } finally { URL.revokeObjectURL(url); }
   }
-  function clearResult(){currentSvg='';currentPng='';result.hidden=true;preview.replaceChildren();}
+  function clearResult(){currentSvg='';currentPng='';result.hidden=true;preview.replaceChildren();$('downloadPng').disabled=true;$('downloadSvg').disabled=true;}
   [input,$('qrLevel'),$('qrSize'),$('qrMargin')].forEach(el=>{el.addEventListener('input',clearResult);el.addEventListener('change',clearResult)});
   $('sample').addEventListener('click', () => { clearResult();input.value = 'https://example.com'; input.focus(); setStatus('Sample added. Generate your QR code.'); });
   $('clear').addEventListener('click', () => { input.value = ''; clearResult(); setStatus('Cleared.'); input.focus(); });
