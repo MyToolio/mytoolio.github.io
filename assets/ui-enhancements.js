@@ -180,6 +180,100 @@
     });
   };
 
+
+  // Lightweight consent preferences. No optional trackers or ad scripts are loaded by this UI.
+  const CONSENT_KEY = 'toolio-consent-v1';
+  const readConsent = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+      return value && value.version === 1 ? value : null;
+    } catch (_) { return null; }
+  };
+  const saveConsent = (analytics, advertising) => {
+    const value = {version:1, necessary:true, analytics:!!analytics, advertising:!!advertising, updatedAt:new Date().toISOString()};
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(value)); } catch (_) {}
+    window.dispatchEvent(new CustomEvent('toolio:consentchange', {detail:value}));
+    return value;
+  };
+  const initConsentUI = () => {
+    if (document.querySelector('.toolio-consent-root')) return;
+    const root = document.createElement('section');
+    root.className = 'toolio-consent-root';
+    root.setAttribute('aria-label','Cookie and privacy preferences');
+    root.innerHTML = `
+      <div class="toolio-consent-banner" role="region" aria-labelledby="toolio-consent-title" hidden>
+        <div class="toolio-consent-copy">
+          <strong id="toolio-consent-title">Your privacy choices</strong>
+          <p>Toolio uses essential browser storage for site functions. Optional analytics and advertising storage stay off unless you choose to allow them.</p>
+          <a href="/privacy.html">Privacy policy</a>
+        </div>
+        <div class="toolio-consent-actions">
+          <button type="button" data-consent="reject">Reject optional</button>
+          <button type="button" data-consent="customize">Customize</button>
+          <button type="button" data-consent="accept" class="primary">Accept all</button>
+        </div>
+      </div>
+      <div class="toolio-consent-panel" role="dialog" aria-modal="true" aria-labelledby="toolio-preferences-title" hidden>
+        <div class="toolio-consent-panel-card">
+          <button type="button" class="toolio-consent-close" data-consent="close" aria-label="Close preferences">×</button>
+          <span class="toolio-consent-eyebrow">TOOLIO PRIVACY CENTER</span>
+          <h2 id="toolio-preferences-title">Cookie preferences</h2>
+          <p>Choose which optional technologies Toolio may use. You can change these choices at any time. Essential storage is always active because it is needed for basic site functions and to remember your choices.</p>
+          <div class="toolio-consent-option"><div><strong>Essential</strong><small>Required for core site functions and storing your privacy choice.</small></div><span class="toolio-consent-required">Always on</span></div>
+          <label class="toolio-consent-option"><div><strong>Analytics</strong><small>Would help us understand visits and improve the website. Not currently enabled.</small></div><input type="checkbox" data-consent-toggle="analytics"></label>
+          <label class="toolio-consent-option"><div><strong>Advertising</strong><small>Would allow advertising-related storage and personalization where applicable. Ads are not currently enabled.</small></div><input type="checkbox" data-consent-toggle="advertising"></label>
+          <div class="toolio-consent-panel-actions">
+            <button type="button" data-consent="reject">Reject optional</button>
+            <button type="button" data-consent="save" class="primary">Save my choices</button>
+          </div>
+          <p class="toolio-consent-note">Your settings are saved in this browser. This preference center does not itself load advertising or analytics scripts.</p>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(root);
+    const banner = root.querySelector('.toolio-consent-banner');
+    const panel = root.querySelector('.toolio-consent-panel');
+    const analytics = root.querySelector('[data-consent-toggle="analytics"]');
+    const advertising = root.querySelector('[data-consent-toggle="advertising"]');
+    let lastFocus = null;
+    const openPanel = () => {
+      const current = readConsent();
+      analytics.checked = !!current?.analytics;
+      advertising.checked = !!current?.advertising;
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      root.querySelector('[data-consent="close"]').focus();
+    };
+    const closePanel = () => {
+      panel.hidden = true;
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+    const closeBanner = () => { banner.hidden = true; };
+    const accept = () => { saveConsent(true,true); closeBanner(); closePanel(); };
+    const reject = () => { saveConsent(false,false); closeBanner(); closePanel(); };
+    root.addEventListener('click', event => {
+      const button = event.target.closest('[data-consent]');
+      if (!button) return;
+      const action = button.dataset.consent;
+      if (action === 'accept') accept();
+      if (action === 'reject') reject();
+      if (action === 'customize') openPanel();
+      if (action === 'close') closePanel();
+      if (action === 'save') { saveConsent(analytics.checked,advertising.checked); closeBanner(); closePanel(); }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) closePanel();
+    });
+    if (!readConsent()) banner.hidden = false;
+    const settings = document.createElement('button');
+    settings.type = 'button';
+    settings.className = 'toolio-cookie-settings';
+    settings.textContent = 'Cookie settings';
+    settings.addEventListener('click', openPanel);
+    const footer = document.querySelector('footer');
+    if (footer) footer.appendChild(settings);
+  };
+
   const addSkipLink = () => {
     const main = document.querySelector('main');
     const header = document.querySelector('.site-header');
@@ -197,6 +291,7 @@
     addSkipLink();
     document.querySelectorAll('select').forEach(enhanceSelect);
     buildToolMenu();
+    initConsentUI();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
