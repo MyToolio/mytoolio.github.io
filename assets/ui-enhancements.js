@@ -4,11 +4,11 @@
     if (!document.querySelector('link[rel="manifest"]')) {
       const manifest = document.createElement('link');
       manifest.rel = 'manifest';
-      manifest.href = './manifest.webmanifest';
+      manifest.href = '/manifest.webmanifest';
       document.head.appendChild(manifest);
     }
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}), {once:true});
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}), {once:true});
     }
     let installPrompt = null;
     const addInstallButton = () => {
