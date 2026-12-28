@@ -21,7 +21,7 @@
  const arcPoints=(e)=>{const cx=first(e,10),cy=first(e,20),r=first(e,40),a=first(e,50)*Math.PI/180,b=first(e,51)*Math.PI/180;let sweep=(b-a+Math.PI*2)%(Math.PI*2);if(sweep===0)sweep=Math.PI*2;const n=Math.max(8,Math.ceil(sweep/(Math.PI/24)));for(let i=0;i<=n;i++){const t=a+sweep*i/n;points.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}};
  for(const e of supported){if(e.type==='LINE')points.push([first(e,10),first(e,20)],[first(e,11),first(e,21)]);else if(e.type==='CIRCLE'){const x=first(e,10),y=first(e,20),r=first(e,40);points.push([x-r,y-r],[x+r,y+r])}else if(e.type==='ARC')arcPoints(e);else{const xs=values(e,10).map(Number),ys=values(e,20).map(Number);for(let i=0;i<Math.min(xs.length,ys.length);i++)points.push([xs[i],ys[i]])}}
  if(!points.length)throw Error('Drawing has no supported coordinates.');
- const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0])),minY=Math.min(...points.map(p=>p[1])),maxY=Math.max(...points.map(p=>p[1])),w=Math.max(1,maxX-minX),h=Math.max(1,maxY-minY),pad=Math.max(w,h)*.04;
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;for(const [x,y] of points){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}const w=Math.max(1,maxX-minX),h=Math.max(1,maxY-minY),pad=Math.max(w,h)*.04;
  const X=x=>x-minX+pad,Y=y=>maxY-y+pad;let shapes='';
  for(const e of supported){if(e.type==='LINE'){shapes+=`<line x1="${X(first(e,10))}" y1="${Y(first(e,20))}" x2="${X(first(e,11))}" y2="${Y(first(e,21))}"/>`}
  else if(e.type==='CIRCLE'){shapes+=`<circle cx="${X(first(e,10))}" cy="${Y(first(e,20))}" r="${first(e,40)}"/>`}
