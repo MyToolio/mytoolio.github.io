@@ -3530,3 +3530,7 @@ pre,.code-output,.code-block,.output-code {
 .browser-tool-preview h1,.browser-tool-preview h2,.browser-tool-preview h3{margin:12px 0 8px}
 .browser-tool-preview blockquote{border-left:3px solid #7991e9;padding-left:14px;color:#52617b}
 @media(max-width:640px){.browser-tool-grid{grid-template-columns:1fr}.browser-tool-panel{padding:16px}}
+
+
+/* Image compressor: keep controls visible before a file is selected. */
+.preview-placeholder{margin:0;color:#8792a5;font-size:12px;text-align:center;line-height:1.6}
