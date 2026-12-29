@@ -8,7 +8,14 @@
       theme.dataset.toolioUnifiedTheme = 'true';
       document.head.appendChild(theme);
     }
-    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute('content', '#5946d8'));
+    let themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')];
+    if (!themeMetas.length) {
+      const meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+      themeMetas = [meta];
+    }
+    themeMetas.forEach(meta => meta.setAttribute('content', '#5946d8'));
   };
   applyUnifiedTheme();
   const setupInstallSupport = () => {
