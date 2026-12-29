@@ -304,10 +304,47 @@
     header.parentNode.insertBefore(link, header);
   };
 
+
+  const initHomepageSearch = () => {
+    const input=document.getElementById('homeToolSearch');
+    const results=document.getElementById('homeToolSearchResults');
+    if(!input||!results)return;
+    const source=[...document.querySelectorAll('.tool-menu-panel .tool-menu-card')].map(card=>({
+      href:card.getAttribute('href'),
+      icon:card.querySelector('.tool-menu-thumb')?.textContent.trim()||'✦',
+      name:card.querySelector('strong')?.textContent.trim()||'Tool',
+      desc:card.querySelector('small')?.textContent.trim()||''
+    })).filter(item=>item.href&&item.name);
+    const close=()=>{results.hidden=true;input.setAttribute('aria-expanded','false')};
+    input.addEventListener('input',()=>{
+      const query=input.value.trim().toLocaleLowerCase();
+      results.replaceChildren();
+      if(!query){close();return;}
+      const matches=source.filter(item=>(item.name+' '+item.desc).toLocaleLowerCase().includes(query)).slice(0,8);
+      if(!matches.length){
+        const empty=document.createElement('div');empty.className='home-search-empty';empty.textContent='No tools found. Try “image”, “PDF” or “QR”.';results.appendChild(empty);
+      }else{
+        matches.forEach(item=>{
+          const link=document.createElement('a');link.href=item.href;link.setAttribute('role','option');
+          const icon=document.createElement('span');icon.textContent=item.icon;
+          const copy=document.createElement('span');const name=document.createElement('strong');name.textContent=item.name;const desc=document.createElement('small');desc.textContent=item.desc;copy.append(name,desc);link.append(icon,copy);results.appendChild(link);
+        });
+      }
+      results.hidden=false;input.setAttribute('aria-expanded','true');
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){close();input.blur();}
+      if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('a');if(first)location.href=first.href;}
+    });
+    document.addEventListener('click',event=>{if(!event.target.closest('.home-tool-search'))close();});
+    input.addEventListener('focus',()=>{if(input.value.trim())input.dispatchEvent(new Event('input'));});
+  };
+
   const init = () => {
     addSkipLink();
     document.querySelectorAll('select').forEach(enhanceSelect);
     buildToolMenu();
+    initHomepageSearch();
     initConsentUI();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
