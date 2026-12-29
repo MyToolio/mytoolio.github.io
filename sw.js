@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    const network = fetch(url.pathname.endsWith("/assets/ui-enhancements.js") ? new Request(request, {cache:"reload"}) : request);
+    const network = fetch(request);
     const cacheUpdate = network.then(response => {
       if (response && response.ok) {
         return caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
@@ -37,7 +37,7 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.pathname.includes("/assets/") || url.pathname.endsWith(".webmanifest")) {
-    const network = fetch(request);
+    const network = fetch(url.pathname.endsWith("/assets/ui-enhancements.js") ? new Request(request, {cache:"reload"}) : request);
     const cacheUpdate = network.then(response => {
       if (response && response.ok) {
         return caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
