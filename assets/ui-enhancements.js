@@ -356,11 +356,52 @@
     input.addEventListener('focus',()=>{if(input.value.trim()||activeCategory!=='All tools')render();});
   };
 
+  const initToolDirectory = () => {
+    const grid=document.getElementById('homeDirectoryGrid');
+    const filters=document.getElementById('homeDirectoryFilters');
+    const count=document.getElementById('homeDirectoryCount');
+    if(!grid||!filters||!count)return;
+    const source=[...document.querySelectorAll('.tool-menu-panel .tool-menu-card')].map(card=>({
+      href:card.getAttribute('href'),
+      icon:card.querySelector('.tool-menu-thumb')?.textContent.trim()||'✦',
+      name:card.querySelector('strong')?.textContent.trim()||'Tool',
+      desc:card.querySelector('small')?.textContent.trim()||'',
+      category:card.closest('.tool-menu-section')?.querySelector('h3')?.textContent.trim()||'Other tools'
+    })).filter(item=>item.href&&item.name);
+    const categories=['All tools',...new Set(source.map(item=>item.category))];
+    let active='All tools';
+    const render=()=>{
+      const shown=source.filter(item=>active==='All tools'||item.category===active);
+      grid.replaceChildren();
+      shown.forEach(item=>{
+        const a=document.createElement('a');a.className='home-directory-card';a.href=item.href;
+        const icon=document.createElement('span');icon.className='home-directory-icon';icon.textContent=item.icon;
+        const copy=document.createElement('span');copy.className='home-directory-copy';
+        const name=document.createElement('strong');name.textContent=item.name;
+        const desc=document.createElement('small');desc.textContent=item.desc;
+        copy.append(name,desc);const arrow=document.createElement('span');arrow.className='home-directory-arrow';arrow.textContent='↗';
+        a.append(icon,copy,arrow);grid.appendChild(a);
+      });
+      count.textContent='Showing '+shown.length+' tools'+(active==='All tools'?' across '+(categories.length-1)+' categories':' in '+active)+'.';
+    };
+    categories.forEach(category=>{
+      const button=document.createElement('button');button.type='button';button.textContent=category;button.setAttribute('aria-pressed',String(category===active));
+      button.addEventListener('click',()=>{
+        active=category;
+        filters.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        render();
+      });
+      filters.appendChild(button);
+    });
+    render();
+  };
+
   const init = () => {
     addSkipLink();
     document.querySelectorAll('select').forEach(enhanceSelect);
     buildToolMenu();
     initHomepageSearch();
+    initToolDirectory();
     initConsentUI();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
