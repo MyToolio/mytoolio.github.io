@@ -4131,3 +4131,31 @@ footer a:hover {color:#5946d8}
   .home-directory-grid {grid-template-columns:1fr}
   .home-directory-card {min-height:76px;grid-template-columns:36px minmax(0,1fr)}
 }
+
+
+/* Directory card typography: slightly larger and easier to scan. */
+.home-directory-card {
+  min-height:100px;
+  gap:11px;
+}
+.home-directory-copy {gap:4px}
+.home-directory-copy strong {
+  font-size:14px!important;
+  line-height:1.4;
+  letter-spacing:-.1px;
+}
+.home-directory-description {
+  font-size:12px;
+  line-height:1.5;
+  color:#707184;
+}
+@media(max-width:720px) {
+  .home-directory-card {min-height:94px;padding:12px 10px;gap:9px}
+  .home-directory-copy strong {font-size:12.5px!important;line-height:1.35}
+  .home-directory-description {font-size:11px;line-height:1.45}
+}
+@media(max-width:390px) {
+  .home-directory-card {min-height:82px}
+  .home-directory-copy strong {font-size:14px!important}
+  .home-directory-description {font-size:12px}
+}
