@@ -4159,3 +4159,31 @@ footer a:hover {color:#5946d8}
   .home-directory-copy strong {font-size:14px!important}
   .home-directory-description {font-size:12px}
 }
+
+
+/* Give directory cards enough room for their title and task description. */
+.home-directory-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.home-directory-card {
+  min-height:122px;
+  padding:16px;
+  gap:14px;
+  border-radius:15px;
+}
+.home-directory-icon {width:46px;height:46px;flex:0 0 46px;font-size:19px}
+.home-directory-copy {gap:6px}
+.home-directory-copy strong {font-size:15px!important;line-height:1.4}
+.home-directory-description {font-size:12.5px;line-height:1.55}
+.home-directory-arrow {font-size:16px}
+@media(max-width:900px) {
+  .home-directory-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .home-directory-card {min-height:116px;padding:14px;gap:12px}
+}
+@media(max-width:650px) {
+  .home-directory {padding-left:16px;padding-right:16px}
+  .home-directory-grid {grid-template-columns:1fr;gap:11px}
+  .home-directory-card {min-height:104px;padding:15px;gap:13px}
+  .home-directory-icon {width:42px;height:42px;flex-basis:42px;font-size:18px}
+  .home-directory-copy {gap:5px}
+  .home-directory-copy strong {font-size:15px!important;line-height:1.4}
+  .home-directory-description {font-size:12.5px;line-height:1.55}
+}
