@@ -16,9 +16,9 @@ if(tool==='unit'){
 if(tool==='timer'){
  let timer=null,start=0,elapsed=0,mode='timer',laps=0;
  const display=$('clock'),input=$('seconds'),lapList=$('laps');
- function render(){let ms=elapsed+(timer?Date.now()-start:0),s=Math.floor(ms/1000),m=Math.floor(s/60);display.textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(Math.floor(ms%1000/100));}
+ function render(){let ms=elapsed+(timer?Date.now()-start:0);if(mode==='timer')ms=Math.max(0,Math.max(1,Number(input.value)||60)*1000-ms);let s=Math.floor(ms/1000),m=Math.floor(s/60);display.textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(Math.floor(ms%1000/100));}
  function stop(){if(timer){clearInterval(timer);timer=null;elapsed+=Date.now()-start;}render();}
- $('start').onclick=()=>{if(timer)return;if(mode==='timer'&&elapsed===0)elapsed=Math.max(1,Number(input.value)||60)*1000;start=Date.now();timer=setInterval(()=>{render();if(mode==='timer'&&elapsed+Date.now()-start>=Math.max(1,Number(input.value)||60)*1000){stop();status('Timer finished.');}},50);};
+ $('start').onclick=()=>{if(timer)return;start=Date.now();timer=setInterval(()=>{render();if(mode==='timer'&&elapsed+Date.now()-start>=Math.max(1,Number(input.value)||60)*1000){stop();status('Timer finished.');}},50);};
  $('pause').onclick=stop;$('reset').onclick=()=>{stop();elapsed=0;lapList.innerHTML='';laps=0;render();status('Reset.');};
  $('lap').onclick=()=>{if(!timer||mode!=='stopwatch')return;laps++;const li=document.createElement('li');li.textContent='Lap '+laps+' — '+display.textContent;lapList.prepend(li);};
  $('mode').onchange=()=>{stop();mode=$('mode').value;input.disabled=mode==='stopwatch';elapsed=0;render();};
