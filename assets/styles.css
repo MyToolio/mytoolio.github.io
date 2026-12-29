@@ -3888,3 +3888,73 @@ footer a:hover {color:#5946d8}
   .home-search-hints {gap:6px}
   .home-search-hints a {font-size:11px}
 }
+
+
+/* Find a tool for every task — clearer, searchable tool directory. */
+.home-directory {padding-top:12px}
+.home-directory-heading {gap:24px;margin-bottom:22px}
+.home-directory-heading h2 {font-size:clamp(28px,3.4vw,36px);letter-spacing:-1.1px}
+.home-directory-heading p {max-width:650px;line-height:1.7}
+.home-directory-search {
+  position:relative;max-width:660px;margin:0 0 17px;
+}
+.home-directory-search>span {
+  position:absolute;left:17px;top:50%;transform:translateY(-53%);
+  color:#8178ad;font-size:25px;line-height:1;pointer-events:none;
+}
+.home-directory-search input {
+  width:100%;min-height:56px;padding:0 18px 0 49px;
+  border:1px solid #dedbed;border-radius:13px;background:#fff;
+  color:#292743;font:500 14px/1.4 "IBM Plex Sans",sans-serif;
+  box-shadow:0 7px 22px rgba(52,42,103,.055);outline:none;
+}
+.home-directory-search input::placeholder {color:#85899b}
+.home-directory-search input:focus {
+  border-color:#8b7be7;box-shadow:0 0 0 4px rgba(89,70,216,.10);
+}
+.home-directory-filters {gap:8px;margin:0 0 19px}
+.home-directory-filters button {
+  border-radius:999px;padding:8px 13px;font-weight:650;
+}
+.home-directory-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.home-directory-card {
+  position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 16px;
+  align-items:start;gap:12px;min-height:156px;padding:17px 15px 15px;
+  border:1px solid #e9e7f1;border-radius:15px;background:#fff;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.home-directory-card:hover {transform:translateY(-2px)}
+.home-directory-icon {width:42px;height:42px;display:grid;place-items:center;font-size:18px}
+.home-directory-copy {display:flex;flex-direction:column;min-width:0;gap:4px}
+.home-directory-category {
+  order:0;color:#817a9f!important;font-size:9px!important;
+  font-weight:750;letter-spacing:.75px;text-transform:uppercase;
+}
+.home-directory-copy strong {order:1;font-size:14px!important;line-height:1.35}
+.home-directory-description {
+  order:2;color:#626b82;font-size:12px;line-height:1.55;
+}
+.home-directory-action {
+  order:3;display:inline-flex;align-items:center;gap:5px;
+  margin-top:7px;color:#5946d8;font-size:11px;font-weight:750;
+}
+.home-directory-action:after {content:"→";transition:transform .18s}
+.home-directory-card:hover .home-directory-action:after {transform:translateX(3px)}
+.home-directory-arrow {font-size:14px;line-height:1.2}
+.home-directory-count {margin-top:14px;color:#77758e;font-size:12px}
+.home-directory-empty {
+  grid-column:1/-1;padding:30px 20px;border:1px dashed #d8d3e9;
+  border-radius:14px;background:#fbfaff;color:#67617f;
+  text-align:center;font-size:13px;
+}
+@media(max-width:900px) {
+  .home-directory-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+  .home-directory-heading {align-items:flex-start;flex-direction:column;gap:9px}
+  .home-directory-search {max-width:none}
+  .home-directory-search input {min-height:52px;font-size:13px}
+  .home-directory-grid {grid-template-columns:1fr;gap:10px}
+  .home-directory-card {min-height:0;padding:14px}
+  .home-directory-description {font-size:12px}
+}

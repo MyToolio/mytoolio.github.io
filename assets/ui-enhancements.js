@@ -380,21 +380,91 @@
       desc:card.querySelector('small')?.textContent.trim()||'',
       category:card.closest('.tool-menu-section')?.querySelector('h3')?.textContent.trim()||'Other tools'
     })).filter(item=>item.href&&item.name);
+    const descriptions={
+      'Image compressor':'Shrink JPG, PNG and WebP files. Compare the result and choose the quality you need.',
+      'Image converter':'Change an image between JPG, PNG and WebP formats.',
+      'Image resizer':'Set exact pixel dimensions or prepare an image for a common use.',
+      'Word ↔ PDF':'Convert DOCX files to PDF, or extract PDF text into an editable Word document.',
+      'PDF ↔ Images':'Turn PDF pages into image files, or combine pictures into a PDF.',
+      'QR code generator':'Make a QR code from a website link or plain text and download it.',
+      'Password generator':'Create a random password and choose its length and character types.',
+      'Word counter':'Count words, characters and estimated reading time as you type.',
+      'Image merger':'Join several pictures into one horizontal, vertical or grid image.',
+      'Image cropper':'Crop a picture to a square, portrait, landscape or custom frame.',
+      'HEIC to JPG':'Convert iPhone HEIC photos into widely compatible JPG images.',
+      'SVG to PNG / JPG':'Export an SVG graphic as a PNG or JPG at your chosen size.',
+      'PDF merger':'Combine multiple PDF documents into one file in your chosen order.',
+      'PDF splitter':'Extract selected pages from a PDF into separate files.',
+      'PDF compressor':'Reduce a PDF file size using the available optimization options.',
+      'YouTube thumbnail maker':'Create a 1280 × 720 video thumbnail with an image and headline.',
+      'Thumbnail viewer':'Preview the thumbnail images available for a public YouTube video.',
+      'Thumbnail A/B compare':'Compare thumbnail designs side by side at full and small sizes.',
+      'Caption formatter':'Clean up social captions, line breaks and character counts.',
+      'Hashtag generator':'Generate editable hashtag ideas from a topic or keyword.',
+      'Description builder':'Organize a YouTube description, links and timestamp chapters.',
+      'YouTube tag helper':'Prepare video tag ideas and check the combined character limit.',
+      'Chapters formatter':'Format video timestamps and check chapter order and spacing.',
+      'SRT to VTT':'Convert subtitle files between SRT and WebVTT formats.',
+      'UTM link builder':'Add campaign tracking parameters to a URL for analytics.',
+      'Meta tag preview':'Preview how a page may appear in search and social sharing.',
+      'Robots.txt generator':'Build a robots.txt file with crawler rules and sitemap location.',
+      'Schema generator':'Create starter JSON-LD structured data for a webpage.',
+      'Text case converter':'Switch between uppercase, lowercase, title case and other text styles.',
+      'JSON formatter':'Format, minify and validate JSON, with clear error feedback.',
+      'CSV ↔ JSON':'Convert CSV tables to JSON and JSON data back to CSV.',
+      'XML ↔ JSON':'Convert structured data between XML and JSON.',
+      'Base64 encoder':'Encode text to Base64 or decode Base64 back into readable text.',
+      'URL encoder':'Encode or decode URL components and form-style data.',
+      'Age calculator':'Calculate your age in years, months and days from a birth date.',
+      'Percentage calculator':'Calculate a percentage, discount or percentage change.',
+      '3D model toolkit':'Work with STL meshes: combine models, clean geometry and preview results.',
+      'CAD converter':'Convert supported DXF drawings and simple SVG geometry.',
+      '3D resource extractor':'Extract embedded images and texture resources from GLB or glTF models.',
+      '3D voxelizer':'Turn a 3D mesh into block-style voxel geometry and export an STL.',
+      '3D shape designer':'Build simple parametric 3D shapes and inspect the model preview.',
+      'Part maker':'Create dimension-based printable parts and keychain designs.',
+      'Image to AutoCAD':'Trace a high-contrast image into simple DXF drawing geometry.',
+      'GIF frame extractor':'Preview an animated GIF and save its frames as separate images.',
+      'Vector converter':'Trace a raster image into scalable SVG artwork.',
+      'Unit converter':'Convert common units for length, weight, area, temperature and data.',
+      'Timer & stopwatch':'Run a countdown timer or measure elapsed time with a stopwatch.',
+      'Color converter':'Convert color values between HEX, RGB and HSL.',
+      'Markdown editor':'Write Markdown and see a live formatted preview.',
+      'Symbols & emoji':'Find and copy symbols, special characters and emoji.',
+      'Text to image':'Turn a short text design into a downloadable image graphic.',
+      'Line tools':'Sort, clean, trim and remove duplicate lines from text.',
+      'Duplicate file finder':'Compare selected files by hash to find exact duplicates.',
+      'Screenshot annotator':'Add labels and arrows to a screenshot before exporting it.',
+      'Image to Excel':'Use browser OCR to extract table text from an image for spreadsheet use.',
+      'ZIP archive tool':'Create ZIP archives, inspect their contents and extract files.',
+      'EPUB to TXT':'Extract readable chapter text from an unprotected EPUB ebook.',
+      'Invoice generator':'Create a printable invoice with items, discounts and tax.'
+    };
+    const searchWrap=document.createElement('div');searchWrap.className='home-directory-search';
+    const search=document.createElement('input');search.type='search';search.placeholder='What are you trying to do? e.g. compress a photo, merge PDFs…';search.setAttribute('aria-label','Search tools by name or task');search.autocomplete='off';
+    const searchIcon=document.createElement('span');searchIcon.textContent='⌕';searchIcon.setAttribute('aria-hidden','true');
+    searchWrap.append(searchIcon,search);filters.before(searchWrap);
     const categories=['All tools',...new Set(source.map(item=>item.category))];
     let active='All tools';
     const render=()=>{
-      const shown=source.filter(item=>active==='All tools'||item.category===active);
+      const query=search.value.trim().toLocaleLowerCase();
+      const shown=source.filter(item=>(active==='All tools'||item.category===active)&&(!query||(item.name+' '+item.desc+' '+(descriptions[item.name]||'')+' '+item.category).toLocaleLowerCase().includes(query)));
       grid.replaceChildren();
       shown.forEach(item=>{
         const a=document.createElement('a');a.className='home-directory-card';a.href=item.href;
         const icon=document.createElement('span');icon.className='home-directory-icon';icon.textContent=item.icon;
         const copy=document.createElement('span');copy.className='home-directory-copy';
+        const category=document.createElement('small');category.className='home-directory-category';category.textContent=item.category;
         const name=document.createElement('strong');name.textContent=item.name;
-        const desc=document.createElement('small');desc.textContent=item.desc;
-        copy.append(name,desc);const arrow=document.createElement('span');arrow.className='home-directory-arrow';arrow.textContent='↗';
+        const desc=document.createElement('span');desc.className='home-directory-description';desc.textContent=descriptions[item.name]||item.desc;
+        const action=document.createElement('span');action.className='home-directory-action';action.textContent='Open tool';
+        copy.append(category,name,desc,action);
+        const arrow=document.createElement('span');arrow.className='home-directory-arrow';arrow.textContent='↗';
         a.append(icon,copy,arrow);grid.appendChild(a);
       });
-      count.textContent='Showing '+shown.length+' tools'+(active==='All tools'?' across '+(categories.length-1)+' categories':' in '+active)+'.';
+      count.textContent=query||active!=='All tools'?'Showing '+shown.length+' matching tools.': 'Showing all '+shown.length+' tools across '+(categories.length-1)+' categories.';
+      grid.setAttribute('aria-label',shown.length+' matching tools');
+      if(!shown.length){const empty=document.createElement('div');empty.className='home-directory-empty';empty.textContent='No tools match that search. Try a different word or choose another category.';grid.appendChild(empty);}
     };
     categories.forEach(category=>{
       const button=document.createElement('button');button.type='button';button.textContent=category;button.setAttribute('aria-pressed',String(category===active));
@@ -405,6 +475,7 @@
       });
       filters.appendChild(button);
     });
+    search.addEventListener('input',render);
     render();
   };
 
