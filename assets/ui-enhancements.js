@@ -313,31 +313,47 @@
       href:card.getAttribute('href'),
       icon:card.querySelector('.tool-menu-thumb')?.textContent.trim()||'✦',
       name:card.querySelector('strong')?.textContent.trim()||'Tool',
-      desc:card.querySelector('small')?.textContent.trim()||''
+      desc:card.querySelector('small')?.textContent.trim()||'',
+      category:card.closest('.tool-menu-section')?.querySelector('h3')?.textContent.trim()||'Other tools'
     })).filter(item=>item.href&&item.name);
+    const chips=document.createElement('div');chips.className='home-search-categories';chips.setAttribute('aria-label','Filter tools by category');
+    const categories=['All tools',...new Set(source.map(item=>item.category))];
+    let activeCategory='All tools';
     const close=()=>{results.hidden=true;input.setAttribute('aria-expanded','false')};
-    input.addEventListener('input',()=>{
+    const render=()=>{
       const query=input.value.trim().toLocaleLowerCase();
       results.replaceChildren();
-      if(!query){close();return;}
-      const matches=source.filter(item=>(item.name+' '+item.desc).toLocaleLowerCase().includes(query)).slice(0,8);
+      if(!query&&activeCategory==='All tools'){close();return;}
+      const matches=source.filter(item=>(activeCategory==='All tools'||item.category===activeCategory)&&(!query||(item.name+' '+item.desc+' '+item.category).toLocaleLowerCase().includes(query))).slice(0,8);
       if(!matches.length){
-        const empty=document.createElement('div');empty.className='home-search-empty';empty.textContent='No tools found. Try “image”, “PDF” or “QR”.';results.appendChild(empty);
+        const empty=document.createElement('div');empty.className='home-search-empty';empty.textContent='No tools found. Try another keyword or category.';results.appendChild(empty);
       }else{
         matches.forEach(item=>{
           const link=document.createElement('a');link.href=item.href;link.setAttribute('role','option');
           const icon=document.createElement('span');icon.textContent=item.icon;
-          const copy=document.createElement('span');const name=document.createElement('strong');name.textContent=item.name;const desc=document.createElement('small');desc.textContent=item.desc;copy.append(name,desc);link.append(icon,copy);results.appendChild(link);
+          const copy=document.createElement('span');const name=document.createElement('strong');name.textContent=item.name;const desc=document.createElement('small');desc.textContent=item.category+' · '+item.desc;copy.append(name,desc);link.append(icon,copy);results.appendChild(link);
         });
       }
+      const count=document.createElement('div');count.className='home-search-count';count.textContent=matches.length+' matching tools shown';results.appendChild(count);
       results.hidden=false;input.setAttribute('aria-expanded','true');
+    };
+    categories.forEach(category=>{
+      const button=document.createElement('button');button.type='button';button.textContent=category;button.setAttribute('aria-pressed',String(category===activeCategory));
+      button.addEventListener('click',()=>{
+        activeCategory=category;
+        chips.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+        render();
+      });
+      chips.appendChild(button);
     });
+    input.insertAdjacentElement('afterend',chips);
+    input.addEventListener('input',render);
     input.addEventListener('keydown',event=>{
       if(event.key==='Escape'){close();input.blur();}
       if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('a');if(first)location.href=first.href;}
     });
     document.addEventListener('click',event=>{if(!event.target.closest('.home-tool-search'))close();});
-    input.addEventListener('focus',()=>{if(input.value.trim())input.dispatchEvent(new Event('input'));});
+    input.addEventListener('focus',()=>{if(input.value.trim()||activeCategory!=='All tools')render();});
   };
 
   const init = () => {
