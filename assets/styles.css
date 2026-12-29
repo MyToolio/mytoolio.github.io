@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=optional");
 
 /* ===== 01. Theme tokens and global foundation ===== */
 :root {
@@ -3534,3 +3534,15 @@ pre,.code-output,.code-block,.output-code {
 
 /* Image compressor: keep controls visible before a file is selected. */
 .preview-placeholder{margin:0;color:#8792a5;font-size:12px;text-align:center;line-height:1.6}
+
+
+/* Reduce mobile layout shifts from the client-rendered tool directory. */
+.home-directory-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: 1300px;
+}
+@media (max-width:760px) {
+  .home-directory-grid {
+    contain-intrinsic-size: 5050px;
+  }
+}
