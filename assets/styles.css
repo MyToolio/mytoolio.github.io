@@ -3511,3 +3511,22 @@ pre,.code-output,.code-block,.output-code {
 @media(max-width:900px){.home-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.home-directory{margin:0 auto 52px;padding:0 16px}.home-directory-heading{align-items:flex-start;flex-direction:column;gap:10px}.home-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-directory-card{gap:8px;padding:9px;min-height:70px}.home-directory-icon{width:32px;height:32px;font-size:15px}.home-directory-copy strong{font-size:10px}.home-directory-copy small{font-size:8px}.home-directory-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.home-directory-filters button{white-space:nowrap}}
 @media(max-width:370px){.home-directory-grid{grid-template-columns:1fr}}
+/* Browser-only tool pages */
+.browser-tool-panel{background:#fff;border:1px solid #e5eaf2;border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 36px rgba(25,45,85,.06);margin:28px 0}
+.browser-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.browser-tool-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.browser-tool-field label,.browser-tool-panel label{font-weight:650;color:#26344b;font-size:13px}
+.browser-tool-panel input:not([type=color]):not([type=checkbox]):not([type=file]),.browser-tool-panel select,.browser-tool-panel textarea{width:100%;border:1px solid #dce3ee;border-radius:10px;padding:12px 13px;background:#fff;color:#172033;font:500 14px/1.5 "IBM Plex Sans",sans-serif;min-width:0}
+.browser-tool-panel textarea{min-height:180px;resize:vertical}
+.browser-tool-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.browser-tool-actions button,.browser-tool-panel button{border:1px solid #dce3ee;border-radius:10px;padding:10px 15px;background:#fff;color:#26344b;font:650 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.browser-tool-actions button.primary{background:#315bdc;border-color:#315bdc;color:#fff}
+.browser-tool-output{margin-top:18px;padding:15px;border:1px solid #e4e9f2;border-radius:12px;background:#f7f9fd;min-height:52px;overflow-wrap:anywhere}
+.browser-tool-status{display:block;margin-top:12px;color:#66738a;font-size:13px}
+.symbol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:16px}
+.symbol-button{font-size:24px!important;min-height:52px}
+.browser-tool-canvas{display:block;max-width:100%;height:auto;margin:18px auto 0;border:1px solid #dce3ee;border-radius:10px;background:#fff}
+.browser-tool-preview{border:1px solid #e2e8f0;border-radius:12px;padding:18px;min-height:200px;background:white;overflow-wrap:anywhere}
+.browser-tool-preview h1,.browser-tool-preview h2,.browser-tool-preview h3{margin:12px 0 8px}
+.browser-tool-preview blockquote{border-left:3px solid #7991e9;padding-left:14px;color:#52617b}
+@media(max-width:640px){.browser-tool-grid{grid-template-columns:1fr}.browser-tool-panel{padding:16px}}
