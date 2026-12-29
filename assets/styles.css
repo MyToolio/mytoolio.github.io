@@ -16,6 +16,14 @@
   box-sizing:border-box;
 }
 
+/* One consistent, readable typeface across every page and tool UI. */
+html, body {
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body :where(button,input,select,textarea,optgroup,option) {
+  font-family:inherit;
+}
+
 html {
   scroll-behavior:smooth;
 }
