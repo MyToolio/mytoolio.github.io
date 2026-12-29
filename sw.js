@@ -1,6 +1,6 @@
-const CACHE_NAME = "toolio-shell-v43";
+const CACHE_NAME = "toolio-shell-v44";
 const SHELL = ["./", "./index.html", "./offline.html", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
-const REFRESH_ASSETS = ["./assets/styles.css?v=20261229-browser-tools", "./assets/ui-enhancements.js?v=20261229-browser-tools", "./assets/browser-tools.js?v=20261229-1"];
+const REFRESH_ASSETS = ["./assets/styles.css?v=20261229-unified-theme", "./assets/ui-enhancements.js?v=20261229-unified-theme", "./assets/browser-tools.js?v=20261229-1"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    const network = fetch(request);
+    const network = fetch(url.pathname.endsWith("/assets/ui-enhancements.js") ? new Request(request, {cache:"reload"}) : request);
     const cacheUpdate = network.then(response => {
       if (response && response.ok) {
         return caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));

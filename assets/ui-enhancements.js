@@ -1,5 +1,16 @@
 (() => {
   'use strict';
+  const applyUnifiedTheme = () => {
+    if (!document.querySelector('link[data-toolio-unified-theme]')) {
+      const theme = document.createElement('link');
+      theme.rel = 'stylesheet';
+      theme.href = '/assets/styles.css?v=20261229-unified-theme';
+      theme.dataset.toolioUnifiedTheme = 'true';
+      document.head.appendChild(theme);
+    }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute('content', '#5946d8'));
+  };
+  applyUnifiedTheme();
   const setupInstallSupport = () => {
     if (!document.querySelector('link[rel="manifest"]')) {
       const manifest = document.createElement('link');

@@ -4187,3 +4187,55 @@ footer a:hover {color:#5946d8}
   .home-directory-copy strong {font-size:15px!important;line-height:1.4}
   .home-directory-description {font-size:12.5px;line-height:1.55}
 }
+
+
+/* Toolio unified theme — shared visual foundation for every page. */
+:root {
+  --ink:#29283e; --muted:#707287; --blue:#5946d8; --blue-dark:#4533bd;
+  --line:#e9e7f1; --paper:#fff; --wash:#fafafd; --green:#16865d;
+  --coral:#e76754; --toolio-primary:#5946d8; --toolio-primary-soft:#f1eeff;
+}
+html,body {font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body {background:#fff;color:#29283e}
+::selection {background:#e8e3ff;color:#30256f}
+a {text-underline-offset:3px}
+.site-header {border-bottom-color:#efedf5}
+.site-header nav {color:#696a80}
+.site-header nav a:hover,.site-header nav .active {color:#5946d8}
+.brand-mark {background:#f0edff;color:#5946d8}
+.brand-mark span {color:#e76754}
+.header-cta {border-color:#e5e1f2;color:#5946d8;border-radius:10px;transition:background .18s,border-color .18s}
+.header-cta:hover {background:#f5f2ff;border-color:#d8d0fa}
+.button,.guide-cta,.download-button,.dropzone button,.browser-tool-actions button.primary,.converter-actions button.primary,.btn,.header-cta-primary {background:#5946d8;border-color:#5946d8}
+.button:hover,.guide-cta:hover,.download-button:hover,.dropzone button:hover,.browser-tool-actions button.primary:hover,.converter-actions button.primary:hover,.btn:hover {background:#4533bd;border-color:#4533bd}
+.tool-page {max-width:1040px;padding:42px 22px 76px}
+.tool-page h1,.legal-page h1,.guide-wrap h1 {color:#29283e}
+.tool-intro,.legal-page .lead,.guide-lede {color:#686b82}
+.back-link,.tool-page a:not(.button):not(.download-button),.legal-page a,.guide-wrap a:not(.guide-cta) {color:#5946d8}
+.compressor-panel,.browser-tool-panel,.tool-guide,.seo-content,.toolio-output-preview,.privacy-section,.legal-callout,.guide-step,.guide-related,.guide-card,.guides-grid .guide-card {border-color:#ebe8f3;border-radius:16px}
+.compressor-panel,.browser-tool-panel,.toolio-output-preview,.guide-step,.guide-related,.guide-card,.guides-grid .guide-card {background:#fff;box-shadow:0 5px 22px rgba(44,36,93,.035)}
+.dropzone {border:1.5px dashed #d4cdef;border-radius:15px;background:#fbfaff}
+.dropzone.drag {border-color:#8b7be7;background:#f3f0ff}
+.upload-icon,.privacy-symbol {background:#f0edff;color:#5946d8}
+.dropzone p,.privacy-note,.tool-footnote {color:#707287}
+.format-select,.converter-controls select,.browser-tool-panel input:not([type=color]):not([type=checkbox]):not([type=file]),.browser-tool-panel select,.browser-tool-panel textarea,.tool-page input:not([type=checkbox]):not([type=radio]):not([type=file]),.tool-page select,.tool-page textarea,.legal-page input,.legal-page textarea {border-color:#e1deeb;border-radius:10px}
+.format-select:focus,.converter-controls select:focus,.browser-tool-panel input:focus,.browser-tool-panel select:focus,.browser-tool-panel textarea:focus,.tool-page input:focus,.tool-page select:focus,.tool-page textarea:focus {border-color:#9b8ee8;outline:3px solid rgba(89,70,216,.10)}
+input[type=range] {accent-color:#5946d8}
+.choice-button.active,.choice-button[aria-pressed="true"] {border-color:#d7cff8;background:#f1eeff;color:#5946d8}
+.tool-guide h2,.seo-content h2,.seo-content h3,.legal-page h2,.guide-wrap h2 {color:#29283e}
+.tool-guide p,.tool-guide li,.seo-content p,.seo-content li,.legal-page p,.legal-page li,.guide-wrap p {color:#62667d}
+.privacy-section {background:#faf9fd}
+.privacy-symbol {border-radius:12px}
+.guides-wrap,.guide-wrap,.legal-page {color:#29283e}
+.guides-wrap .guide-card:hover,.guide-card:hover {border-color:#d8d1f4;box-shadow:0 9px 26px rgba(44,36,93,.07)}
+.eyebrow {color:#79758f}
+footer,.guide-footer {border-top-color:#efedf5;background:#fafafd;color:#707287}
+footer a,.guide-footer a {color:#5946d8}
+footer a:hover,.guide-footer a:hover {color:#e76754}
+.tool-menu-panel {background:#fbfaff!important;border-color:#e8e4f5!important}
+.tool-menu[open]>summary {background:#f1eeff;border-color:#d8d0fa;color:#5946d8}
+.tool-menu-card:hover {border-color:#d6cff5!important;background:#fff!important}
+.tool-menu-thumb {background:#f0edff!important;color:#5946d8!important}
+.tool-menu-cta a {color:#5946d8!important}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {outline:3px solid #9386eb;outline-offset:3px}
+@media(max-width:760px) {.tool-page {padding:30px 16px 56px}.site-header {border-bottom-color:#efedf5}}
