@@ -73,4 +73,12 @@
   <url><loc>https://mytoolio.github.io/duplicate-file-finder.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mytoolio.github.io/screenshot-annotator.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mytoolio.github.io/image-to-excel.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/crop-resize-or-compress-images.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/create-qr-code-for-print-and-screen.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/format-and-validate-json.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/find-and-remove-duplicate-files-safely.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/merge-images-into-a-collage.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/convert-svg-to-png-without-surprises.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/make-a-youtube-thumbnail-that-reads-on-mobile.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mytoolio.github.io/guides/generate-and-store-strong-passwords.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
