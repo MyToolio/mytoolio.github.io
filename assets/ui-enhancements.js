@@ -112,6 +112,18 @@
       {name:'3D, CAD & creative',items:[
         ['🧊','3D model toolkit','Merge and repair STL','stl-toolkit.html'],['📐','CAD converter','Convert DXF and SVG drawings','cad-converter.html'],['🗂️','3D resource extractor','Extract model textures','3d-resource-extractor.html'],['🧱','3D voxelizer','Convert meshes to voxels','3d-voxelizer.html'],['📦','3D shape designer','Create simple 3D shapes','3d-studio.html'],['🔩','Part maker','Create keychains and parts','part-maker.html'],['📐','Image to AutoCAD','Trace image to DXF','image-to-autocad.html'],['🎞️','GIF frame extractor','Extract animated frames','gif-extractor.html'],['✒️','Vector converter','Convert raster to SVG','vector-converter.html']
       ]},
+      {name:'Browser tools',items:[
+        ['📏','Unit converter','Convert length, weight, area, data and temperature','unit-converter.html'],
+        ['⏱️','Timer & stopwatch','A simple browser timer and lap stopwatch','timer-stopwatch.html'],
+        ['🎨','Color converter','Convert HEX, RGB and HSL colors','color-converter.html'],
+        ['✍️','Markdown editor','Write Markdown with a live preview','markdown-editor.html'],
+        ['✨','Symbols & emoji','Find and copy useful symbols and emoji','symbols-emoji.html'],
+        ['🖼️','Text to image','Create a downloadable text graphic','text-to-image.html'],
+        ['↕️','Line tools','Sort, clean and deduplicate text lines','line-tools.html'],
+        ['🔎','Duplicate file finder','Find exact duplicate files by file hash','duplicate-file-finder.html'],
+        ['🖍️','Screenshot annotator','Add labels and arrows to screenshots','screenshot-annotator.html'],
+        ['📊','Image to Excel','Extract table text from images with browser OCR','image-to-excel.html']
+      ]},
       {name:'Files & utilities',items:[
         ['🗜️','ZIP archive tool','Create and extract ZIP files','archive-tool.html'],['📖','EPUB to TXT','Extract ebook text','ebook-converter.html'],['🧾','Invoice generator','Create printable invoices','invoice-generator.html']
       ]}
