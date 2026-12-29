@@ -3546,3 +3546,54 @@ pre,.code-output,.code-block,.output-code {
     contain-intrinsic-size: 5050px;
   }
 }
+
+
+/* ===== Readability pass: stronger contrast and comfortable text sizes ===== */
+:root {
+  --muted:#56647a;
+}
+.eyebrow,.tool-count,.home-search-hints,.home-directory-count {
+  color:#58667c;
+}
+.hero-lede,.no-upload,.featured-copy p,.coming-grid p,
+.privacy-section p,.tool-intro,.dropzone p,.privacy-note,
+.tool-footnote,.seo-content p,.seo-content ul,
+.tool-guide p,.tool-guide li {
+  color:#4f5d73;
+}
+.hero-lede,.featured-copy p,.privacy-section p,.tool-intro,
+.seo-content p,.seo-content ul,.tool-guide p,.tool-guide li {
+  font-size:15px;
+}
+.dropzone p,.privacy-note,.tool-footnote {
+  font-size:12px;
+}
+.home-search-hints {font-size:12px}
+.home-search-hints a {color:#465875;font-size:12px}
+.home-directory-copy strong {font-size:12px}
+.home-directory-copy small {color:#59677d;font-size:11px}
+.home-directory-count {font-size:12px}
+.home-search-categories button,.home-directory-filters button {
+  color:#4f5d73;
+  font-size:12px;
+}
+.seo-content summary {color:#1f2d43;font-size:15px}
+.tool-guide h3,.seo-content h3 {color:#1f2d43}
+.tool-page :where(label,.setting label,.browser-tool-field label) {
+  color:#26344b;
+}
+.tool-page :where(input,select,textarea,button) {
+  font-family:inherit;
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline:3px solid #315bdc;
+  outline-offset:3px;
+}
+@media(max-width:640px) {
+  .hero-lede,.featured-copy p,.privacy-section p,.tool-intro,
+  .seo-content p,.seo-content ul,.tool-guide p,.tool-guide li {
+    font-size:14px;
+  }
+  .home-directory-copy strong {font-size:11px}
+  .home-directory-copy small {font-size:10px}
+}
