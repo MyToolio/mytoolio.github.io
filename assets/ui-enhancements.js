@@ -150,8 +150,8 @@
       if(header.querySelector('.tool-menu'))return;
       const nav=header.querySelector('nav');if(!nav)return;
       const details=document.createElement('details');details.className='tool-menu';
-      const summary=document.createElement('summary');summary.textContent='All tools';details.appendChild(summary);
-      const panel=document.createElement('div');panel.className='tool-mega';
+      const summary=document.createElement('summary');summary.textContent='All tools';summary.setAttribute('aria-controls','tool-menu-panel');details.appendChild(summary);
+      const panel=document.createElement('div');panel.id='tool-menu-panel';panel.className='tool-mega';
       const top=document.createElement('div');top.className='tool-menu-top';
       const heading=document.createElement('div');heading.className='tool-menu-heading';heading.innerHTML='<strong>Explore all tools</strong><span>Choose a tool and get things done.</span>';
       const search=document.createElement('input');search.type='search';search.className='tool-menu-search';search.placeholder='Search tools…';search.setAttribute('aria-label','Search all tools');
@@ -175,6 +175,7 @@
         section.appendChild(grid);sections.push(section);panel.appendChild(section);
       });
       panel.insertBefore(chips,panel.children[1]);
+      const noResults=document.createElement('p');noResults.className='home-search-empty';noResults.setAttribute('role','status');noResults.textContent='No tools match your search. Try another keyword or category.';noResults.hidden=true;panel.appendChild(noResults);
       const cta=document.createElement('div');cta.className='tool-menu-cta';const all=document.createElement('a');all.href='/advanced-tools.html';all.textContent='View complete tools library →';cta.appendChild(all);panel.appendChild(cta);
       const filter=(query,group)=>{
         const q=query.trim().toLowerCase();let visible=0;
@@ -185,6 +186,7 @@
           });
           section.hidden=matches===0;visible+=matches;
         });
+        noResults.hidden=visible!==0;
         cta.hidden=!!q||group!=='all';
       };
       search.addEventListener('input',()=>filter(search.value,activeGroup));
@@ -206,7 +208,7 @@
       details.addEventListener('toggle',()=>{if(details.open){panel.classList.add('is-open');position();search.value='';activeGroup='all';chips.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===0));filter('','all');search.focus({preventScroll:true});}else{panel.classList.remove('is-open');panel.style.display='none';}});
       window.addEventListener('resize',()=>{if(details.open)position();},{passive:true});
       document.addEventListener('click',e=>{if(!details.contains(e.target)&&!panel.contains(e.target))details.open=false;});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')details.open=false;});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();details.open=false;summary.focus({preventScroll:true});}});
     });
   };
 
@@ -359,7 +361,7 @@
         const empty=document.createElement('div');empty.className='home-search-empty';empty.textContent='No tools found. Try another keyword or category.';results.appendChild(empty);
       }else{
         matches.forEach(item=>{
-          const link=document.createElement('a');link.href=item.href;link.setAttribute('role','option');
+          const link=document.createElement('a');link.href=item.href;
           const icon=document.createElement('span');icon.textContent=item.icon;
           const copy=document.createElement('span');const name=document.createElement('strong');name.textContent=item.name;const desc=document.createElement('small');desc.textContent=item.category+' · '+item.desc;copy.append(name,desc);link.append(icon,copy);results.appendChild(link);
         });
@@ -383,6 +385,7 @@
       if(event.key==='Enter'&&!results.hidden){const first=results.querySelector('a');if(first)location.href=first.href;}
     });
     document.addEventListener('click',event=>{if(!event.target.closest('.home-tool-search'))close();});
+    document.addEventListener('focusin',event=>{if(!event.target.closest('.home-tool-search'))close();});
     input.addEventListener('focus',()=>{if(input.value.trim()||activeCategory!=='All tools')render();});
   };
 
