@@ -4469,3 +4469,129 @@ footer,.guide-footer {
 @media(prefers-reduced-motion:no-preference) {
   a,button {transition:color .18s,background-color .18s,border-color .18s}
 }
+
+
+/* Restore the original light-purple Toolio identity with a single soft-grey canvas. */
+:root {
+  color-scheme:light;
+  --ink:#29283e; --muted:#707287; --blue:#5946d8; --blue-dark:#4533bd;
+  --line:#e9e7f1; --paper:#fff; --wash:#f4f5f7; --green:#16865d;
+  --toolio-primary:#5946d8; --toolio-primary-soft:#f1eeff;
+}
+html {background:#f4f5f7;color-scheme:light}
+body {
+  background:#f4f5f7 !important;
+  color:#29283e !important;
+}
+.site-header,header.site-header {
+  background:#f4f5f7 !important;
+  border-bottom:1px solid #e6e7eb !important;
+}
+.site-header nav,.site-header nav a,.brand,.brand small,.back-link {color:#696a80}
+.site-header nav a:hover,.site-header nav .active,.back-link:hover {color:#5946d8}
+.brand-mark,.upload-icon,.privacy-symbol,.coming-icon,.home-directory-icon {
+  background:#f0edff !important;color:#5946d8 !important;
+}
+.brand-mark span {color:#e76754}
+.header-cta {background:#fff !important;color:#5946d8 !important;border-color:#e5e1f2 !important}
+.header-cta:hover {background:#f5f2ff !important}
+.hero h1,.tool-page h1,.legal-page h1,.guide-wrap h1,.home-guides h2,.home-faq h2,
+.section-heading h2,.home-directory-heading h2 {color:#29283e !important}
+.hero h1 span,.eyebrow,.tool-count b,.home-guides-grid article>span {color:#5946d8 !important}
+.hero-lede,.tool-intro,.section-heading p,.home-guides-intro,.home-faq-intro {color:#686b82 !important}
+.hero-art {background:radial-gradient(ellipse at center,#eeebff 0,rgba(238,235,255,.55) 48%,transparent 74%)}
+.orbit,.orbit-b {border-color:#d9d2f5}
+.float-card,.mini-window,.visual-sticker,.trust-strip,.featured-tool,
+.coming-grid article,.word-stat,.convert-card,.merge-image-item,
+.home-directory,.home-directory-card,.home-guides-grid article,
+.compressor-panel,.browser-tool-panel,.tool-guide,.seo-content,
+.toolio-output-preview,.privacy-section,.legal-callout,.guide-step,
+.guide-related,.guide-card,.guides-grid .guide-card,.all-tools-cta,
+.home-faq-item,.tool-menu-panel,.home-directory-empty {
+  background:#fff !important;
+  color:#29283e !important;
+  border-color:#e9e7f1 !important;
+  box-shadow:0 5px 22px rgba(44,36,93,.035) !important;
+}
+.float-card small,.art-caption,.trust-strip small,.coming-grid p,
+.coming-grid article>small,.featured-copy p,.privacy-section p,
+.tool-guide p,.tool-guide li,.seo-content p,.seo-content li,
+.legal-page p,.legal-page li,.guide-wrap p,.home-guides-grid p,
+.home-faq-item p,.home-directory-description,.home-directory-count {
+  color:#707287 !important;
+}
+.trust-strip>div>b,.primary-stat,.home-directory-filters button[aria-pressed="true"] {
+  background:#f1eeff !important;color:#5946d8 !important;border-color:#e4defb !important;
+}
+.featured-visual {background:linear-gradient(135deg,#f0edff,#e8e4fb) !important}
+.window-top {border-color:#e9e7f1 !important}
+.window-top i {background:#b9b7c7 !important}
+.dropzone,.preview-box,.merge-preview,.size-comparison div,
+.resize-controls,.merge-controls,.text-extra,.tool-menu-panel {
+  background:#fafafd !important;color:#29283e !important;border-color:#e1deeb !important;
+}
+.dropzone {border-style:dashed !important}
+.dropzone.drag {background:#f3f0ff !important;border-color:#8b7be7 !important}
+.dropzone p,.privacy-note,.tool-footnote,.setting label,
+.converter-controls label,.resize-field label,.size-comparison small,
+.text-extra small,.text-extra span,.word-stat small,.word-stat span {
+  color:#707287 !important;
+}
+.format-select,.converter-controls select,.browser-tool-panel input:not([type=color]):not([type=checkbox]):not([type=file]),
+.browser-tool-panel select,.browser-tool-panel textarea,
+.tool-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.tool-page select,.tool-page textarea,.legal-page input,.legal-page textarea,
+.resize-field input[type=number],.word-input {
+  background:#fff !important;color:#29283e !important;border:1px solid #e1deeb !important;
+}
+input::placeholder,textarea::placeholder {color:#9292a0 !important;opacity:1}
+.format-select:focus,.converter-controls select:focus,.browser-tool-panel input:focus,
+.browser-tool-panel select:focus,.browser-tool-panel textarea:focus,
+.tool-page input:focus,.tool-page select:focus,.tool-page textarea:focus {
+  border-color:#9b8ee8 !important;outline:3px solid rgba(89,70,216,.10) !important;
+}
+input[type=range] {accent-color:#5946d8 !important}
+.button,.btn,.guide-cta,.download-button,.dropzone button,
+.browser-tool-actions button.primary,.converter-actions button.primary,
+.merge-actions button.primary,.header-cta-primary {
+  background:#5946d8 !important;border-color:#5946d8 !important;color:#fff !important;
+}
+.button:hover,.btn:hover,.guide-cta:hover,.download-button:hover,.dropzone button:hover,
+.browser-tool-actions button.primary:hover,.converter-actions button.primary:hover,
+.merge-actions button.primary:hover,.header-cta-primary:hover {
+  background:#4533bd !important;border-color:#4533bd !important;
+}
+.converter-actions button,.text-toolbar button,.text-status button,
+.merger-toolbar>button,.merge-actions button,.merge-item-actions button,.lock-button,
+.choice-button,.home-directory-filters button {
+  background:#fff !important;color:#514c70 !important;border-color:#e1deeb !important;
+}
+.choice-button.active,.choice-button[aria-pressed=true] {
+  background:#f1eeff !important;border-color:#d7cff8 !important;color:#5946d8 !important;
+}
+.tool-page a:not(.button):not(.download-button),.legal-page a,
+.guide-wrap a:not(.guide-cta),footer a,.guide-footer a,
+.home-guides-grid a,.home-guides-more,.home-faq-more {
+  color:#5946d8 !important;
+}
+.tool-guide h2,.seo-content h2,.seo-content h3,.legal-page h2,
+.guide-wrap h2,.settings h2,.merger-toolbar strong,
+.merge-image-info strong,.word-stat strong {color:#29283e !important}
+.merge-empty {border-color:#d4d0e2 !important;color:#777487 !important}
+.error,.converter-message.error {color:#c83d4b !important}
+.converter-message,.savings-text,.convert-meta .convert-status,.saved {color:#16865d !important}
+.file-icon {background:#fff0e3 !important;color:#c76b22 !important}
+.check-icon,.proof-icon,.saved {background:#e7f7ef !important}
+footer,.guide-footer {
+  background:#f4f5f7 !important;border-top:1px solid #e6e7eb !important;color:#707287 !important;
+}
+.all-tools-cta p,.home-faq-item summary {color:#29283e !important}
+.home-directory-card:hover,.home-guides-grid article:hover,.guide-card:hover {
+  background:#fdfcff !important;border-color:#d8d1f4 !important;
+}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline:3px solid #9386eb !important;outline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  a,button {transition:color .18s,background-color .18s,border-color .18s}
+}
