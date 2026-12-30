@@ -23,7 +23,7 @@ if(tool==='timer'){
   const total=Math.floor(ms/100),minutes=Math.floor(total/600),seconds=Math.floor(total/10)%60,tenths=total%10;
   display.textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')+'.'+tenths;
  }
- function stop(){if(timer){clearInterval(timer);timer=null;elapsed=currentElapsed();}render();}
+ function stop(){if(timer){const spent=currentElapsed();clearInterval(timer);timer=null;elapsed=spent;}render();}
  function tick(){
   if(mode==='timer'&&currentElapsed()>=duration()){
    clearInterval(timer);timer=null;elapsed=duration();render();status('Timer finished.');return;
