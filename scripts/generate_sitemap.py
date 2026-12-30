@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate a canonical, indexable-page sitemap for the Toolio GitHub Pages site."""
+"""Generate Toolio's sitemap from canonical, indexable HTML pages."""
 from datetime import date
+from html.parser import HTMLParser
 from pathlib import Path
-import re
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -11,29 +11,42 @@ BASE = "https://mytoolio.github.io"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("", NS)
 
-def last_modified(path: Path) -> str:
-    rel = path.relative_to(ROOT).as_posix()
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonical = None
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag.lower() == "link" and (attrs.get("rel") or "").lower() == "canonical":
+            self.canonical = attrs.get("href")
+        if tag.lower() == "meta" and (attrs.get("name") or "").lower() == "robots":
+            self.noindex = "noindex" in (attrs.get("content") or "").lower()
+
+def last_modified(page):
+    rel = page.relative_to(ROOT).as_posix()
     try:
         value = subprocess.check_output(
             ["git", "log", "-1", "--format=%cs", "--", rel],
             cwd=ROOT, text=True, stderr=subprocess.DEVNULL
         ).strip()
-        return value if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value) else date.today().isoformat()
-    except (subprocess.CalledProcessError, FileNotFoundError):
+        return date.fromisoformat(value).isoformat()
+    except (subprocess.CalledProcessError, ValueError, FileNotFoundError):
         return date.today().isoformat()
 
 urls = {}
 for page in sorted(ROOT.rglob("*.html")):
-    rel = page.relative_to(ROOT).as_posix()
-    if rel == "404.html" or any(part.startswith(".") for part in page.relative_to(ROOT).parts):
+    rel = page.relative_to(ROOT)
+    if rel.as_posix() == "404.html" or any(part.startswith(".") for part in rel.parts):
         continue
-    html = page.read_text(encoding="utf-8", errors="replace")
-    robots = re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\']([^"\\']+)', html, re.I)
-    if robots and "noindex" in robots.group(1).lower():
+    parser = PageMetadata()
+    parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+    if parser.noindex:
         continue
-    canonical = re.search(r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)', html, re.I)
-    url = canonical.group(1).strip() if canonical else (BASE + "/" if rel == "index.html" else BASE + "/" + rel)
-    if not url.startswith(BASE + "/") and url != BASE + "/":
+    url = parser.canonical or (BASE + "/" if rel.as_posix() == "index.html" else BASE + "/" + rel.as_posix())
+    url = url.strip()
+    if url != BASE + "/" and not url.startswith(BASE + "/"):
         continue
     urls[url] = last_modified(page)
 
