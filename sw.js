@@ -1,6 +1,6 @@
 const CACHE_NAME = "toolio-shell-v44";
 const SHELL = ["./", "./index.html", "./offline.html", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
-const REFRESH_ASSETS = ["./assets/styles.css?v=20261229-unified-theme", "./assets/ui-enhancements.js?v=20261229-unified-theme", "./assets/browser-tools.js?v=20261229-1"];
+const REFRESH_ASSETS = ["./assets/styles.css?v=20261229-unified-theme", "./assets/ui-enhancements.js?v=20261229-unified-theme", "./assets/browser-tools.js?v=20261230-stability"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
