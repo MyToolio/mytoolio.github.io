@@ -16,19 +16,63 @@ if(tool==='unit'){
 if(tool==='timer'){
  let timer=null,start=0,elapsed=0,mode='timer',laps=0;
  const display=$('clock'),input=$('seconds'),lapList=$('laps');
- function render(){let ms=elapsed+(timer?Date.now()-start:0);if(mode==='timer')ms=Math.max(0,Math.max(1,Number(input.value)||60)*1000-ms);let s=Math.floor(ms/1000),m=Math.floor(s/60);display.textContent=String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(Math.floor(ms%1000/100));}
- function stop(){if(timer){clearInterval(timer);timer=null;elapsed+=Date.now()-start;}render();}
- $('start').onclick=()=>{if(timer)return;start=Date.now();timer=setInterval(()=>{render();if(mode==='timer'&&elapsed+Date.now()-start>=Math.max(1,Number(input.value)||60)*1000){stop();status('Timer finished.');}},50);};
- $('pause').onclick=stop;$('reset').onclick=()=>{stop();elapsed=0;lapList.innerHTML='';laps=0;render();status('Reset.');};
+ const duration=()=>Math.max(1,Math.floor(Number(input.value)||60))*1000;
+ const currentElapsed=()=>elapsed+(timer?Date.now()-start:0);
+ function render(){
+  let ms=mode==='timer'?Math.max(0,duration()-currentElapsed()):currentElapsed();
+  const total=Math.floor(ms/100),minutes=Math.floor(total/600),seconds=Math.floor(total/10)%60,tenths=total%10;
+  display.textContent=String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0')+'.'+tenths;
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null;elapsed=currentElapsed();}render();}
+ function tick(){
+  if(mode==='timer'&&currentElapsed()>=duration()){
+   clearInterval(timer);timer=null;elapsed=duration();render();status('Timer finished.');return;
+  }
+  render();
+ }
+ $('start').onclick=()=>{if(timer)return;if(mode==='timer'&&elapsed>=duration())elapsed=0;start=Date.now();timer=setInterval(tick,100);tick();};
+ $('pause').onclick=()=>{stop();status('Paused.');};
+ $('reset').onclick=()=>{stop();elapsed=0;lapList.replaceChildren();laps=0;render();status('Reset.');};
  $('lap').onclick=()=>{if(!timer||mode!=='stopwatch')return;laps++;const li=document.createElement('li');li.textContent='Lap '+laps+' — '+display.textContent;lapList.prepend(li);};
- $('mode').onchange=()=>{stop();mode=$('mode').value;input.disabled=mode==='stopwatch';elapsed=0;render();};
+ $('mode').onchange=()=>{stop();mode=$('mode').value;input.disabled=mode==='stopwatch';elapsed=0;lapList.replaceChildren();laps=0;render();status(mode==='timer'?'Timer ready.':'Stopwatch ready.');};
+ input.addEventListener('change',()=>{if(mode==='timer'&&!timer){elapsed=Math.min(elapsed,duration());render();}});
  render();
 }
 if(tool==='color'){
  const hex=$('hex'),rgb=$('rgb'),hsl=$('hsl'),swatch=$('swatch');
- function update(src){let r,g,b;if(src==='hex'){let v=hex.value.trim().replace(/^#/,'');if(!/^[0-9a-f]{6}$/i.test(v))return; r=parseInt(v.slice(0,2),16);g=parseInt(v.slice(2,4),16);b=parseInt(v.slice(4,6),16);}else if(src==='rgb'){let m=rgb.value.match(/(\d{1,3})\D+(\d{1,3})\D+(\d{1,3})/);if(!m)return;[r,g,b]=m.slice(1).map(Number);if([r,g,b].some(x=>x>255))return;}else{let m=hsl.value.match(/(\d+)\D+(\d+)%\D+(\d+)%/);if(!m)return;let H=Number(m[1])/360,S=Number(m[2])/100,L=Number(m[3])/100;let hue=(p,q,t)=>{if(t<0)t++;if(t>1)t--;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};if(!S)r=g=b=L*255;else{let q=L<.5?L*(1+S):L+S-L*S,p=2*L-q;r=hue(p,q,H+1/3)*255;g=hue(p,q,H)*255;b=hue(p,q,H-1/3)*255;}}
- r=Math.round(r);g=Math.round(g);b=Math.round(b);const Hx='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();const Rgb='rgb('+r+', '+g+', '+b+')';const max=Math.max(r,g,b)/255,min=Math.min(r,g,b)/255,d=max-min,L=(max+min)/2;let H=0,S=0;if(d){S=d/(1-Math.abs(2*L-1));switch(max){case r/255:H=((g-b)/255/d)%6;break;case g/255:H=(b-r)/255/d+2;break;default:H=(r-g)/255/d+4;}H*=60;if(H<0)H+=360;}hex.value=Hx;rgb.value=Rgb;hsl.value='hsl('+Math.round(H)+', '+Math.round(S*100)+'%, '+Math.round(L*100)+'%)';swatch.style.background=Hx;}
- hex.addEventListener('input',()=>update('hex'));rgb.addEventListener('input',()=>update('rgb'));hsl.addEventListener('input',()=>update('hsl'));$('picker').addEventListener('input',()=>{hex.value=$('picker').value;update('hex');});$('copyHex').onclick=()=>navigator.clipboard?.writeText(hex.value).then(()=>status('HEX copied.'));update('hex');
+ function update(src){
+  let r,g,b;
+  if(src==='hex'){
+   let v=hex.value.trim().replace(/^#/,'');
+   if(/^[0-9a-f]{3}$/i.test(v))v=v.split('').map(x=>x+x).join('');
+   if(!/^[0-9a-f]{6}$/i.test(v))return;
+   r=parseInt(v.slice(0,2),16);g=parseInt(v.slice(2,4),16);b=parseInt(v.slice(4,6),16);
+  }else if(src==='rgb'){
+   const m=rgb.value.trim().match(/^(?:rgb\(\s*)?(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)?$/i);
+   if(!m)return;
+   [r,g,b]=m.slice(1).map(Number);
+   if([r,g,b].some(x=>x>255))return;
+  }else{
+   const m=hsl.value.trim().match(/^(?:hsl\(\s*)?(\d{1,3}(?:\.\d+)?)\s*,\s*(\d{1,3}(?:\.\d+)?)%\s*,\s*(\d{1,3}(?:\.\d+)?)%\s*\)?$/i);
+   if(!m)return;
+   const hueValue=Number(m[1]),sat=Number(m[2]),light=Number(m[3]);
+   if(hueValue>360||sat>100||light>100)return;
+   const H=hueValue/360,S=sat/100,L=light/100;
+   const hue=(p,q,t)=>{if(t<0)t++;if(t>1)t--;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};
+   if(!S)r=g=b=L*255;
+   else{const q=L<.5?L*(1+S):L+S-L*S,p=2*L-q;r=hue(p,q,H+1/3)*255;g=hue(p,q,H)*255;b=hue(p,q,H-1/3)*255;}
+  }
+  r=Math.round(r);g=Math.round(g);b=Math.round(b);
+  const Hx='#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+  const Rgb='rgb('+r+', '+g+', '+b+')';
+  const max=Math.max(r,g,b)/255,min=Math.min(r,g,b)/255,d=max-min,L=(max+min)/2;let H=0,S=0;
+  if(d){S=d/(1-Math.abs(2*L-1));if(max===r/255)H=((g-b)/255/d)%6;else if(max===g/255)H=(b-r)/255/d+2;else H=(r-g)/255/d+4;H*=60;if(H<0)H+=360;}
+  hex.value=Hx;rgb.value=Rgb;hsl.value='hsl('+Math.round(H)+', '+Math.round(S*100)+'%, '+Math.round(L*100)+'%)';swatch.style.background=Hx;
+ }
+ hex.addEventListener('input',()=>update('hex'));rgb.addEventListener('input',()=>update('rgb'));hsl.addEventListener('input',()=>update('hsl'));
+ $('picker').addEventListener('input',()=>{hex.value=$('picker').value;update('hex');});
+ $('copyHex').onclick=async()=>{try{await navigator.clipboard.writeText(hex.value);status('HEX copied.');}catch(_){status('Clipboard access is unavailable in this browser.');}};
+ update('hex');
 }
 if(tool==='markdown'){
  const input=$('markdown'),preview=$('preview');
