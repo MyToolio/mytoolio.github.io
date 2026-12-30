@@ -1,4 +1,4 @@
-const CACHE_NAME = "toolio-shell-v45";
+const CACHE_NAME = "toolio-shell-v46";
 const SHELL = ["./", "./index.html", "./offline.html", "./assets/toolio-icon.svg", "./manifest.webmanifest"];
 const REFRESH_ASSETS = ["./assets/styles.css?v=20261230-original-light", "./assets/ui-enhancements.js?v=20261229-unified-theme", "./assets/browser-tools.js?v=20261230-stability2"];
 self.addEventListener("install", event => {
